@@ -28,6 +28,44 @@ In the commands below, replace the parts in CAPITALS with your own:
 
 ---
 
+## Pools and wallets
+
+### HTN (Hoosat)
+
+* **Wallet:** [Hoosat Mobile](https://github.com/HoosatNetwork/hoosat_mobile) for Android and iOS, or `htnwallet`,
+  which comes with the node in [HTND releases](https://github.com/HoosatNetwork/HTND/releases) (Windows, Linux).
+  Your address starts with `hoosat:`.
+* **Pools:** the current list of HTN pools, with their fees and hashrate, is on
+  [MiningPoolStats](https://miningpoolstats.stream/hoosat). Use the pool's address and port as `HTN_POOL:PORT`.
+* **Solo, with your own node:** run [HTND](https://github.com/HoosatNetwork/HTND/releases) and the
+  [htn-stratum-bridge](https://github.com/HoosatNetwork/htn-stratum-bridge) next to it, then use the bridge's
+  address as `HTN_POOL:PORT` (for example `192.168.1.50:5555`). No pool fee; each block you find is yours.
+* **More:** [Hoosat on GitHub](https://github.com/HoosatNetwork), [Telegram](https://t.me/HoosatNetwork),
+  [Reddit](https://www.reddit.com/r/HoosatNetwork).
+
+### NEB (Neural Engine Byte)
+
+* **Wallet:** `neb-wallet` from the [NEB repository](https://github.com/SilasEigen/neb). Create one with
+  `neb-wallet --wallet wallet.txt new`: it asks for a password and prints your address, which starts with `neb1`.
+  Keep a copy of `wallet.txt` and of the password.
+* **Pool: [LuckyPool](https://neb.luckypool.io)**, port `3370`, 1% fee, payout from 1 NEB. Pick the server nearest
+  to you as `NEB_POOL:PORT`:
+
+| region | NEB_POOL:PORT |
+|---|---|
+| Australia | `au.lproute.com:3370` |
+| Asia | `sg.lproute.com:3370`, `hk.lproute.com:3370`, `jp.lproute.com:3370`, `id.lproute.com:3370`, `in.lproute.com:3370` |
+| Europe | `eu.lproute.com:3370`, `pl.lproute.com:3370`, `tr.lproute.com:3370`, `ru.lproute.com:3370` |
+| North America | `us-east.lproute.com:3370`, `us-central.lproute.com:3370`, `us-west.lproute.com:3370`, `us-ord.lproute.com:3370`, `ca.lproute.com:3370` |
+| South America | `br.lproute.com:3370` |
+
+  Your earnings: `https://neb.luckypool.io/miner-stats/NEB_ADDRESS`.
+* **More:** [neuralenginebyte.org](https://neuralenginebyte.org).
+
+LuckyPool does not run an HTN pool: for HTN use one of the pools above or your own node.
+
+---
+
 ## HiveOS
 
 1. **Flight sheets** → **Create new**.
