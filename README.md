@@ -41,7 +41,7 @@ In the commands below, replace the parts in CAPITALS with your own:
 | Miner name | `fkfc-dual` |
 | Installation URL | `https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.5.0/fkfc-dual-0.5.0.tar.gz` |
 | Hash algorithm | `hoohash` |
-| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
+| Wallet and worker template | `HTN_ADDRESS.%WORKER_NAME%` |
 | Pool URL | `stratum+tcp://HTN_POOL:PORT` |
 | Pass | `x` |
 | Extra config arguments | the two lines below |
