@@ -1,0 +1,42 @@
+FKFC Miner Proprietary Licence
+
+Copyright (c) 2026 hempy420 (github.com/hempy420). All rights reserved.
+
+1. Ownership. FKFC Miner, including its source code, GPU kernels, build scripts, documentation, benchmark data
+   and compiled binaries (together, the "Software"), is owned by the copyright holder named above (the "Owner").
+   Except for the third-party components listed in THIRD_PARTY_NOTICES.md, no part of the Software is open source.
+
+2. No copying without consent. No one may copy, reproduce, modify, adapt, translate, decompile, disassemble,
+   reverse engineer, extract kernels from, publish, distribute, sublicense, sell, or create derivative works of
+   the Software, in whole or in part, without the Owner's prior written consent. Running a binary release that
+   the Owner has published, unmodified, to mine for oneself is permitted (see clause 4).
+
+3. Consent. Consent is effective only if given by the Owner in writing (email or a signed message is enough) and
+   only to the extent and for the purpose stated in it. Consent is personal to the person it is given to, cannot
+   be transferred, and may be withdrawn at any time by notice in writing, after which the person must stop using
+   and delete any copies they hold, other than published binary releases used under clause 4.
+
+4. Binary releases. The Owner may publish compiled releases. Anyone may download and run an unmodified published
+   release to mine cryptocurrency for themselves, including any developer fee built into it. This does not permit
+   redistributing, repackaging, modifying or removing or bypassing any part of a release, including a developer
+   fee, without consent under clause 3.
+
+5. Collaborators. A person the Owner has consented to work on the Software ("Collaborator") may use and modify
+   the source code only for the agreed collaboration and must keep it confidential. Unless the Owner and the
+   Collaborator agree otherwise in writing, the Collaborator grants the Owner a perpetual, irrevocable,
+   worldwide, royalty-free and exclusive licence (including the right to sublicense) to use, modify, publish
+   and commercialise every contribution the Collaborator makes to the Software, and waives any moral rights in
+   those contributions to the extent the law allows.
+
+6. Third-party components. Components listed in THIRD_PARTY_NOTICES.md remain under their own licences, which
+   apply to those components instead of this licence.
+
+7. Earlier versions. Copies of versions of the Software that were released before this licence under the MIT
+   licence remain under the MIT licence for those copies. This licence applies to all later versions.
+
+8. No warranty. The Software is provided "as is", without warranty of any kind. To the extent permitted by law,
+   the Owner is not liable for any loss or damage arising from use of the Software, including hardware damage,
+   lost mining revenue or lost funds.
+
+9. Governing law. This licence is governed by the laws of New Zealand, and the courts of New Zealand have
+   non-exclusive jurisdiction.
