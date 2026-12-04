@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-04 12:30 NZDT (v0.6.7)
+**Last updated:** 2026-12-04 17:08 NZDT (v0.6.8)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat) and **NEB** (Neural Engine Byte): one coin on its own, or
 both at once on the same cards ("dual").
@@ -10,15 +10,16 @@ both at once on the same cards ("dual").
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock, or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV). NEB TESS ~1,020 MH/s.
 * Radeon VII / PRO VII (1600 MHz): HTN 24.2 MH/s (Radeon VII, MI50 and other Vega 20 cards use the same kernel).
+* AMD BC-250 (EXPERIMENTAL, Linux with Mesa OpenCL): HTN ~9.4 MH/s at ~51 W, NEB TESS ~490 MH/s, dual works. Tested on one board with 40 CUs unlocked at 1200 MHz; see the v0.6.8 release notes.
 * Dev fee: 1%.
 
 Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.6.7.tar.gz` | HiveOS |
-| `fkfc-miner-0.6.7-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.6.7-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.6.8.tar.gz` | HiveOS |
+| `fkfc-miner-0.6.8-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.6.8-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -81,7 +82,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 | field | what to type |
 |---|---|
 | Miner name | `fkfc-dual` |
-| Installation URL | `https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.6.7/fkfc-dual-0.6.7.tar.gz` |
+| Installation URL | `https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.6.8/fkfc-dual-0.6.8.tar.gz` |
 | Hash algorithm | `hoohash` |
 | Wallet and worker template | `HTN_ADDRESS.%WORKER_NAME%` |
 | Pool URL | `stratum+tcp://HTN_POOL:PORT` |
@@ -106,7 +107,7 @@ Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` (HTN) and `/var/log/mi
 
 ## Windows
 
-1. Download `fkfc-miner-0.6.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.6.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-dual.bat` → **Edit**, and change these four lines:
 
 ```
@@ -157,8 +158,8 @@ fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -yield nebstate.txt
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.6.7/fkfc-miner-0.6.7-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.6.7-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.6.8/fkfc-miner-0.6.8-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.6.8-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
