@@ -1,12 +1,12 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-06 20:58 NZDT (v0.7.0)
+**Last updated:** 2026-12-06 23:49 NZDT (v0.7.1)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
-its own, or HTN and NEB both at once on the same cards ("dual").
+its own, or NEB together with HTN or MCA on the same cards ("dual").
 
-* Dual: NEB is mined on TESS blocks, HTN the rest of the time (the switch takes under a second).
+* Dual: NEB is mined on TESS blocks, HTN or MCA the rest of the time (the switch takes under a second).
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock, or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV). NEB TESS ~1,020 MH/s.
 * MCA, undervolted on HiveOS (core 1600 MHz, about 715 mV, memory clock at default): RX 6900 XT 5.7 kH/s at about 100 W, RX 6800 XT 4.8 kH/s at about 85 W, RX 6700 XT 3.6 kH/s at about 70 W. RX 6700 XT at stock on Windows: 5.5 kH/s (177 W).
@@ -18,9 +18,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.0.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.0-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.0-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.1.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.1-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.1-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -89,7 +89,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.0/fkfc-dual-0.7.0.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-dual-0.7.1.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -111,7 +111,7 @@ Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.0/fkfc-dual-0.7.0.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-dual-0.7.1.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -119,7 +119,15 @@ Pass:                        x
 Extra config arguments:      (empty)
 ```
 
-Mercatura is mined on its own for now (no dual with NEB yet).
+**MCA + NEB dual:** add your two NEB lines to Extra config arguments, the same lines as in the HTN flight sheet:
+
+```
+Extra config arguments:      NEB_POOL=NEB_POOL:PORT
+                             NEB_USER=NEB_ADDRESS.%WORKER_NAME%
+```
+
+HiveOS then shows two rows: **mercahash** (MCA) and **nebhash** (NEB). NEB is mined on TESS blocks and MCA the rest
+of the time. Leave Extra config arguments empty to mine MCA only.
 
 **Overclock profile for MCA:** leave the memory clock at its default (Mem clock `1000` or empty). An HTN profile with
 Mem clock `1` makes MCA about 8 times slower. The core settings of an HTN profile can stay.
@@ -130,7 +138,7 @@ Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` (HTN or MCA) and `/var
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.0-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.1-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-dual.bat` → **Edit**, and change these four lines:
 
 ```
@@ -167,6 +175,8 @@ mercaminer.exe -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 
 Or edit the two lines in `start-merca.bat` and double-click it.
 
+**MCA + NEB dual:** edit the four lines in `start-merca-dual.bat` and double-click it.
+
 **Dual (two Command Prompt windows)**
 
 Window 1:
@@ -190,8 +200,8 @@ fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -yield nebstate.txt
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.0/fkfc-miner-0.7.0-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.0-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-miner-0.7.1-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.1-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
@@ -213,11 +223,18 @@ cd fkfc-miner-linux
 ./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 ```
 
-**Dual**
+**Dual (HTN + NEB)**
 
 ```
 ./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER --skip0 --scan1 2 --cap1 2 --state-file nebstate.txt &
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -yield nebstate.txt
+```
+
+**Dual (MCA + NEB)**
+
+```
+./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER --skip0 --scan1 2 --cap1 2 --state-file nebstate.txt &
+./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER -yield nebstate.txt
 ```
 
 Linux needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
