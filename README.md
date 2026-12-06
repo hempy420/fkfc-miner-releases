@@ -1,13 +1,13 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-06 23:51 NZDT (v0.7.1)
+**Last updated:** 2026-12-07 00:37 NZDT (v0.7.1)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
 its own, or NEB together with HTN or MCA on the same cards ("dual").
 
 * Dual: NEB is mined on TESS blocks, HTN or MCA the rest of the time (the switch takes under a second).
-* Three coins (EXPERIMENTAL, HiveOS / Linux): HTN and MCA mined at the same time on the same cards, NEB on TESS blocks. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together (86% + 80% of each coin on its own).
+* Three coins (EXPERIMENTAL, HiveOS / Linux): HTN and MCA mined at the same time on the same cards, NEB on TESS blocks. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together (65% + 80% of each coin on its own), at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s.
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock, or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV). NEB TESS ~1,020 MH/s.
 * MCA, undervolted on HiveOS (core 1600 MHz, about 715 mV, memory clock at default): RX 6900 XT 5.7 kH/s at about 100 W, RX 6800 XT 4.8 kH/s at about 85 W, RX 6700 XT 3.6 kH/s at about 70 W. RX 6700 XT at stock on Windows: 5.5 kH/s (177 W).
