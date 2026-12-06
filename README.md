@@ -1,12 +1,13 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-06 23:49 NZDT (v0.7.1)
+**Last updated:** 2026-12-06 23:51 NZDT (v0.7.1)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
 its own, or NEB together with HTN or MCA on the same cards ("dual").
 
 * Dual: NEB is mined on TESS blocks, HTN or MCA the rest of the time (the switch takes under a second).
+* Three coins (EXPERIMENTAL, HiveOS / Linux): HTN and MCA mined at the same time on the same cards, NEB on TESS blocks. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together (86% + 80% of each coin on its own).
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock, or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV). NEB TESS ~1,020 MH/s.
 * MCA, undervolted on HiveOS (core 1600 MHz, about 715 mV, memory clock at default): RX 6900 XT 5.7 kH/s at about 100 W, RX 6800 XT 4.8 kH/s at about 85 W, RX 6700 XT 3.6 kH/s at about 70 W. RX 6700 XT at stock on Windows: 5.5 kH/s (177 W).
@@ -132,7 +133,26 @@ of the time. Leave Extra config arguments empty to mine MCA only.
 **Overclock profile for MCA:** leave the memory clock at its default (Mem clock `1000` or empty). An HTN profile with
 Mem clock `1` makes MCA about 8 times slower. The core settings of an HTN profile can stay.
 
-Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` (HTN or MCA) and `/var/log/miner/fkfc-dual/fkfc-dual-neb.log` (NEB).
+### HTN + MCA at the same time, with NEB (EXPERIMENTAL)
+
+Use the HTN flight sheet above and add these lines to Extra config arguments. Keep the two NEB lines to mine NEB on
+TESS blocks as well; leave them out for HTN + MCA only.
+
+```
+Extra config arguments:      COIN=htn+mca
+                             MCA_POOL=MCA_POOL:PORT
+                             MCA_USER=MCA_ADDRESS.%WORKER_NAME%
+                             NEB_POOL=NEB_POOL:PORT
+                             NEB_USER=NEB_ADDRESS.%WORKER_NAME%
+```
+
+HTN and MCA run together on every card and both pause for NEB on TESS blocks. HiveOS shows **hoohash** (HTN) and
+**mercahash** (MCA); NEB is in its log. The cards work harder than on one coin: leave the memory clock at its default
+and use more core voltage than an HTN-only undervolt (one of our RX 6900 XT cards stopped at 725 mV and ran at
+800 mV). Start with one rig and watch it. Not available on Windows.
+
+Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` (HTN or MCA), `/var/log/miner/fkfc-dual/fkfc-dual-neb.log` (NEB)
+and, in the three-coin mode, `/var/log/miner/fkfc-dual/fkfc-dual-mca.log` (MCA).
 
 ---
 
