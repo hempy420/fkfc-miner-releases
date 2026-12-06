@@ -1,13 +1,13 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-07 00:37 NZDT (v0.7.1)
+**Last updated:** 2026-12-07 00:49 NZDT (v0.7.2)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
 its own, or NEB together with HTN or MCA on the same cards ("dual").
 
 * Dual: NEB is mined on TESS blocks, HTN or MCA the rest of the time (the switch takes under a second).
-* Three coins (EXPERIMENTAL, HiveOS / Linux): HTN and MCA mined at the same time on the same cards, NEB on TESS blocks. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together (65% + 80% of each coin on its own), at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s.
+* Three coins (EXPERIMENTAL, HiveOS / Linux; use 0.7.2 or newer, 0.7.1 could hang cards in this mode): HTN and MCA mined at the same time on the same cards, NEB on TESS blocks. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together (65% + 80% of each coin on its own), at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s.
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock, or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV). NEB TESS ~1,020 MH/s.
 * MCA, undervolted on HiveOS (core 1600 MHz, about 715 mV, memory clock at default): RX 6900 XT 5.7 kH/s at about 100 W, RX 6800 XT 4.8 kH/s at about 85 W, RX 6700 XT 3.6 kH/s at about 70 W. RX 6700 XT at stock on Windows: 5.5 kH/s (177 W).
@@ -19,9 +19,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.1.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.1-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.1-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.2.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.2-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.2-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -90,7 +90,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-dual-0.7.1.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.2/fkfc-dual-0.7.2.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -112,7 +112,7 @@ Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-dual-0.7.1.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.2/fkfc-dual-0.7.2.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -158,7 +158,7 @@ and, in the three-coin mode, `/var/log/miner/fkfc-dual/fkfc-dual-mca.log` (MCA).
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.1-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.2-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-dual.bat` → **Edit**, and change these four lines:
 
 ```
@@ -220,8 +220,8 @@ fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -yield nebstate.txt
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.1/fkfc-miner-0.7.1-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.1-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.2/fkfc-miner-0.7.2-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.2-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
