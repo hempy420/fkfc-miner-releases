@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-07 04:29 NZDT (v0.7.3)
+**Last updated:** 2026-12-07 17:29 NZDT (v0.7.3)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
 its own, or NEB together with HTN or MCA on the same cards ("dual").
