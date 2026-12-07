@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-07 17:29 NZDT (v0.7.3)
+**Last updated:** 2026-12-07 18:05 NZDT (v0.7.4)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **NEB** (Neural Engine Byte) and **MCA** (Mercatura): one coin on
 its own, or NEB together with HTN or MCA on the same cards ("dual").
@@ -19,9 +19,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.3.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.3-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.3-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.4.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.4-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.4-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -90,7 +90,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.3/fkfc-dual-0.7.3.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.4/fkfc-dual-0.7.4.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -112,7 +112,7 @@ Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.3/fkfc-dual-0.7.3.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.4/fkfc-dual-0.7.4.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -158,7 +158,7 @@ and, in the three-coin mode, `/var/log/miner/fkfc-dual/fkfc-dual-mca.log` (MCA).
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.3-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.4-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-dual.bat` → **Edit**, and change these four lines:
 
 ```
@@ -220,8 +220,8 @@ fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -yield nebstate.txt
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.3/fkfc-miner-0.7.3-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.3-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.4/fkfc-miner-0.7.4-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.4-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
