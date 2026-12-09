@@ -1,29 +1,41 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-09 09:05 NZDT (v0.7.6)
+**Last updated:** 2026-12-09 19:57 NZDT (v0.7.7)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura) and **NEB** (Neural Engine Byte), one coin on
 its own, or HTN and MCA at the same time on the same cards (HiveOS / Linux, experimental).
 
-* New in 0.7.6: HTN is another 2 to 3% faster on RX 6000 cards at about the same power (RX 6700 XT +2.7%, RX 6900 XT +2.3%, RX 6800 XT +2.2% on undervolted rigs; RX 6700 XT +3.4% at stock).
+* New in 0.7.7: much faster HTN on BC-250 boards and on Radeon VII / PRO VII / MI50 cards, MCA mining on BC-250 boards, the `FOCUS` setting for HTN + MCA, and NEB mining working again (NEB pools changed their connection format; earlier versions can no longer connect).
 * NEB dual mining is removed in 0.7.6. Since the NEB network fork, TESS blocks can no longer be mined on their own, so NEB can no longer be mined next to HTN or MCA. A HiveOS flight sheet that still has the NEB lines keeps mining its other coin(s) full time.
-* HTN + MCA together (EXPERIMENTAL, HiveOS / Linux): both coins mined at the same time on the same cards. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together, at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s (measured before 0.7.5).
+* HTN + MCA together (EXPERIMENTAL, HiveOS / Linux): both coins mined at the same time on the same cards. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together, at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s (measured before 0.7.5); RX 6700 XT from 0.7.6, undervolted: 16.4 MH/s + 2.2 kH/s.
+* `FOCUS=mca` (HiveOS, HTN + MCA, from 0.7.7) puts MCA first; without it nothing changes. RX 6700 XT, undervolted: 3.2 MH/s + 3.2 kH/s in place of 16.4 MH/s + 2.2 kH/s. On Radeon VII / PRO VII / MI50 cards current results do not support using it: 4.1 MH/s + 2.2 kH/s in place of 21.3 MH/s + 1.8 kH/s.
 * Backup pools with automatic fail-over: give more than one pool, best first.
 * Every share is checked on the CPU before it is sent.
 * RX 6700 XT: HTN 29.1 MH/s at stock (measured before 0.7.5), or at least 9 MH/s at 40 W undervolted (core 1600 MHz, 735 mV).
 * MCA, undervolted on HiveOS (core 1600 MHz, about 715 mV, memory clock at default): RX 6900 XT 5.7 kH/s at about 100 W, RX 6800 XT 4.8 kH/s at about 85 W, RX 6700 XT 3.6 kH/s at about 70 W. RX 6700 XT at stock on Windows: 5.5 kH/s (177 W).
-* Radeon VII / PRO VII / MI50 (1600 MHz): HTN 24.2 MH/s, MCA 2.3 kH/s at about 110 W. Radeon VII, MI50 and other Vega 20 cards use the same kernels.
-* AMD BC-250 (EXPERIMENTAL, Linux with Mesa OpenCL): HTN ~9.4 MH/s at ~51 W. Tested on one board with 40 CUs unlocked at 1200 MHz; see the v0.6.8 release notes.
-* Dev fee: 1%.
+* Radeon VII / PRO VII / MI50: HTN 35.3 MH/s at about 79 W from 0.7.7 (PRO VII, undervolted on HiveOS; 19.8 MH/s at about 70 W with 0.7.6 on the same card and settings). MCA 2.3 kH/s at about 110 W (1600 MHz). Radeon VII, MI50 and other Vega 20 cards use the same kernels.
+* AMD BC-250 (Linux with Mesa OpenCL), from 0.7.7: HTN 14.4 MH/s at about 65 W, or MCA 3.1 kH/s at about 69 W (board power; the board idles at about 32 W). Mining one coin per board is recommended: a board that mines both loses most of each (2.4 kH/s + 3.5 MH/s). The test board:
+
+  | | |
+  |---|---|
+  | Board | AMD BC-250, 16 GB shared memory, 512 MB set as dedicated video memory in the BIOS |
+  | Compute units | 40 unlocked, with a patched `amdgpu` kernel module |
+  | GPU clock | 500 to 1200 MHz, set by `cyan-skillfish-governor-smu` (maximum 1200 MHz) |
+  | System | Fedora 43, kernel 6.19, Mesa 25.3.6 (rusticl OpenCL on radeonsi) |
+  | Kernel options | `ttm.pages_limit=3670016 ttm.page_pool_size=3670016` (lets the GPU use 14 GiB of the shared memory; MCA needs it) |
+  | Environment | `RUSTICL_ENABLE=radeonsi RUSTICL_FEATURES=fp64` |
+
+  A board with fewer compute units or a lower clock is slower in proportion. MCA uses about 9.4 GiB of memory on a 16 GB board.
+* Dev fee: 1%. MCA on BC-250 boards: 2.5%.
 
 Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.6.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.6-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.6-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.7.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.7-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.7-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -94,7 +106,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.6/fkfc-dual-0.7.6.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-dual-0.7.7.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -115,7 +127,7 @@ Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.6/fkfc-dual-0.7.6.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-dual-0.7.7.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -157,7 +169,7 @@ Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` and, in the HTN + MCA 
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.6-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-htn.bat` → **Edit**, and change these two lines:
 
 ```
@@ -199,8 +211,8 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.6/fkfc-miner-0.7.6-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.6-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-miner-0.7.7-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.7-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
