@@ -1,11 +1,13 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-09 19:57 NZDT (v0.7.7)
+**Last updated:** 2026-12-10 00:07
+ NZDT (v0.7.8)
 
-GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura) and **NEB** (Neural Engine Byte), one coin on
+GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural Engine Byte), one coin on
 its own, or HTN and MCA at the same time on the same cards (HiveOS / Linux, experimental).
 
+* New in 0.7.8: PEPEPOW (PEPEW) mining, 36.5 MH/s on a stock RX 6700 XT, on every supported card; MCA up to 9.5% faster on RX 6000 cards when mined on its own (RX 6700 XT, undervolted: 3.79 kH/s, up from 3.46); and a start-up check that picks a smaller MCA batch when video memory is short.
 * New in 0.7.7: much faster HTN on BC-250 boards and on Radeon VII / PRO VII / MI50 cards, MCA mining on BC-250 boards, the `FOCUS` setting for HTN + MCA, and NEB mining working again (NEB pools changed their connection format; earlier versions can no longer connect).
 * NEB dual mining is removed in 0.7.6. Since the NEB network fork, TESS blocks can no longer be mined on their own, so NEB can no longer be mined next to HTN or MCA. A HiveOS flight sheet that still has the NEB lines keeps mining its other coin(s) full time.
 * HTN + MCA together (EXPERIMENTAL, HiveOS / Linux): both coins mined at the same time on the same cards. 10-card RX 6800 XT / 6900 XT rig: HTN 209.7 MH/s + MCA 40.0 kH/s together, at about 1,080 W against about 650 W on HTN alone. Per card: RX 6900 XT about 23.5 MH/s + 4.0 kH/s, RX 6800 XT about 20 MH/s + 4.0 kH/s, RX 6700 XT about 11.5 MH/s + 2.4 kH/s (measured before 0.7.5); RX 6700 XT from 0.7.6, undervolted: 16.4 MH/s + 2.2 kH/s.
@@ -27,15 +29,15 @@ its own, or HTN and MCA at the same time on the same cards (HiveOS / Linux, expe
   | Environment | `RUSTICL_ENABLE=radeonsi RUSTICL_FEATURES=fp64` |
 
   A board with fewer compute units or a lower clock is slower in proportion. MCA uses about 9.4 GiB of memory on a 16 GB board.
-* Dev fee: 1%. MCA on BC-250 boards: 2.5%.
+* Dev fee: 1% (HTN, MCA and PEPEW). MCA on BC-250 boards: 2.5%.
 
 Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.7.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.7-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.7-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.8.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.8-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.8-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -106,7 +108,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-dual-0.7.7.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -121,13 +123,29 @@ Backup pools: put more than one pool in the Pool URL box, best first (commas, or
 **Updating from 0.7.5 or older with NEB lines in Extra config arguments:** you do not have to change anything. The
 `NEB_POOL=` and `NEB_USER=` lines are ignored from 0.7.6 and the rig mines HTN (or MCA) full time. You can delete them.
 
+### PEPEPOW (PEPEW) flight sheet
+
+Same steps, with your PEPEPOW wallet and a PEPEPOW Hoohash pool. A wallet that starts with `P` makes the miner mine PEPEPOW (or add `COIN=pepew` to Extra config arguments):
+
+```
+Miner name:                  fkfc-dual
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
+Hash algorithm:              any (HiveOS shows hoohash)
+Wallet and worker template:  PEPEW_ADDRESS.%WORKER_NAME%
+Pool URL:                    stratum+tcp://hoohash-pepew.eu.mine.zpool.ca:8335
+Pass:                        c=PEPEW
+Extra config arguments:      (empty)
+```
+
+Use the same overclock profile as for HTN.
+
 ### Mercatura (MCA) flight sheet
 
 Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1` makes the miner mine Mercatura:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-dual-0.7.7.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -169,7 +187,7 @@ Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` and, in the HTN + MCA 
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-htn.bat` → **Edit**, and change these two lines:
 
 ```
@@ -179,7 +197,7 @@ set HTN_USER=HTN_ADDRESS.WORKER
 
 3. Save, then double-click `start-htn.bat`.
 
-For Mercatura, edit the two lines in `start-merca.bat` and double-click it.
+For Mercatura, edit the two lines in `start-merca.bat` and double-click it. For PEPEPOW, edit `start-pepew.bat` the same way.
 
 Or open **Command Prompt** and type:
 
@@ -211,8 +229,8 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.7/fkfc-miner-0.7.7-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.7-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-miner-0.7.8-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.8-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
