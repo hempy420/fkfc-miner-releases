@@ -1,12 +1,14 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 00:07
+**Last updated:** 2026-12-10 00:24
+ NZDT (v0.7.9)
  NZDT (v0.7.8)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural Engine Byte), one coin on
-its own, or HTN and MCA at the same time on the same cards (HiveOS / Linux, experimental).
+its own, or HTN and MCA (or PEPEW and MCA) at the same time on the same cards (HiveOS / Linux, experimental).
 
+* New in 0.7.9: PEPEW and MCA at the same time on the same cards (HiveOS, `COIN=pepew+mca`): per RX 6700 XT, undervolted, 16.7 MH/s PEPEW + 2.2 kH/s MCA, the same as HTN + MCA.
 * New in 0.7.8: PEPEPOW (PEPEW) mining, 36.5 MH/s on a stock RX 6700 XT, on every supported card; MCA up to 9.5% faster on RX 6000 cards when mined on its own (RX 6700 XT, undervolted: 3.79 kH/s, up from 3.46); and a start-up check that picks a smaller MCA batch when video memory is short.
 * New in 0.7.7: much faster HTN on BC-250 boards and on Radeon VII / PRO VII / MI50 cards, MCA mining on BC-250 boards, the `FOCUS` setting for HTN + MCA, and NEB mining working again (NEB pools changed their connection format; earlier versions can no longer connect).
 * NEB dual mining is removed in 0.7.6. Since the NEB network fork, TESS blocks can no longer be mined on their own, so NEB can no longer be mined next to HTN or MCA. A HiveOS flight sheet that still has the NEB lines keeps mining its other coin(s) full time.
@@ -35,9 +37,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.8.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.8-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.8-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.7.9.tar.gz` | HiveOS |
+| `fkfc-miner-0.7.9-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.7.9-windows-x64.zip` | Windows 10 / 11 |
 
 In the commands below, replace the parts in CAPITALS with your own:
 
@@ -108,7 +110,7 @@ LuckyPool does not run an HTN pool: for HTN use one of the pools above or your o
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-dual-0.7.9.tar.gz
 Hash algorithm:              hoohash
 Wallet and worker template:  HTN_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://HTN_POOL:PORT
@@ -129,7 +131,7 @@ Same steps, with your PEPEPOW wallet and a PEPEPOW Hoohash pool. A wallet that s
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-dual-0.7.9.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash)
 Wallet and worker template:  PEPEW_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://hoohash-pepew.eu.mine.zpool.ca:8335
@@ -139,13 +141,21 @@ Extra config arguments:      (empty)
 
 Use the same overclock profile as for HTN.
 
+**PEPEW + MCA at the same time:** add these lines to Extra config arguments of the PEPEW flight sheet:
+
+```
+COIN=pepew+mca
+MCA_POOL=MCA_POOL:PORT
+MCA_USER=MCA_ADDRESS.%WORKER_NAME%
+```
+
 ### Mercatura (MCA) flight sheet
 
 Same steps, with your Mercatura wallet and pool. A wallet that starts with `mca1` makes the miner mine Mercatura:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-dual-0.7.8.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-dual-0.7.9.tar.gz
 Hash algorithm:              any (HiveOS shows mercahash)
 Wallet and worker template:  MCA_ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://MCA_POOL:PORT
@@ -187,7 +197,7 @@ Logs on the rig: `/var/log/miner/fkfc-dual/fkfc-dual.log` and, in the HTN + MCA 
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.7.9-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Open the folder, right-click `start-htn.bat` → **Edit**, and change these two lines:
 
 ```
@@ -229,8 +239,8 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Download and unpack:
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.8/fkfc-miner-0.7.8-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.8-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-miner-0.7.9-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.7.9-linux-x64.tar.gz
 cd fkfc-miner-linux
 ```
 
