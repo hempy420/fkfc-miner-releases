@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 12:20 NZDT (v0.7.9)
+**Last updated:** 2026-12-10 12:55 NZDT (v0.7.9)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -37,20 +37,22 @@ Measured on our own rigs. Undervolted means core 1600 MHz at about 715-735 mV, m
 |---|---|---|---|---|
 | RX 6900 XT, undervolted | | 5.7 kH/s, ~100 W | | |
 | RX 6800 XT, undervolted | | 4.8 kH/s, ~85 W | | |
-| RX 6700 XT, stock | 29.1 MH/s | 5.5 kH/s, 177 W (Windows) | 36.5 MH/s | 94 MH/s (Windows) |
+| RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.74 kH/s, 184 W | 36.8 MH/s, 187 W | 37-94 MH/s (*) |
 | RX 6700 XT, undervolted | 9 MH/s at 40 W (735 mV) | 3.8 kH/s, ~70 W | | |
 | Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W | 2.3 kH/s, ~110 W | | |
 | AMD BC-250 (board power) | 14.4 MH/s, ~65 W | 3.1 kH/s, ~69 W | | |
 
-**Two coins on the same cards** (HiveOS, experimental)
+(*) NEB speed depends on the network's current models: the same card does 37 MH/s on a hard model and 94 MH/s on an easier one.
+
+**Two coins on the same cards** (HiveOS, experimental; undervolted here = core 1600 MHz at 725-775 mV)
 
 | card | HTN + MCA | PEPEW + MCA |
 |---|---|---|
-| RX 6900 XT | ~23.5 MH/s + 4.0 kH/s | |
-| RX 6800 XT | ~20 MH/s + 4.0 kH/s | |
+| RX 6900 XT, undervolted | 36.0 MH/s + 2.59 kH/s, ~126 W | |
+| RX 6800 XT, undervolted | 33.0 MH/s + 2.41 kH/s, ~111 W | |
 | RX 6700 XT, undervolted | 16.4 MH/s + 2.2 kH/s | 16.7 MH/s + 2.2 kH/s |
 | RX 6700 XT, undervolted, `FOCUS=mca` | 3.2 MH/s + 3.2 kH/s | |
-| 10-card RX 6800 XT / 6900 XT rig | 209.7 MH/s + 40.0 kH/s at ~1,080 W (HTN alone: ~650 W) | |
+| 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 336 MH/s + 24.5 kH/s at ~1,140 W (GPUs) | |
 
 `FOCUS=mca` puts MCA first in the two-coin mode. It does not pay on Radeon VII / PRO VII / MI50 cards (4.1 MH/s +
 2.2 kH/s in place of 21.3 MH/s + 1.8 kH/s). On BC-250 boards mine one coin per board: a board that mines both loses
@@ -172,9 +174,8 @@ MCA_USER=MCA_ADDRESS.%WORKER_NAME%
 FOCUS=mca                          (optional: MCA first)
 ```
 
-HiveOS then shows two rows, **hoohash** and **mercahash**. The cards work harder than on one coin: leave the memory
-clock at its default and use more core voltage than an HTN-only undervolt (one of our RX 6900 XT cards stopped at
-725 mV and ran at 800 mV). Start with one rig and watch it.
+HiveOS then shows two rows, **hoohash** and **mercahash**. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
+1600 MHz and 725-775 mV; if a card stops or faults, give it a little more core voltage.
 
 **NEB.** Leave Pool URL empty and put these lines in Extra config arguments:
 
