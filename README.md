@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 19:25 NZDT (v0.8.0)
+**Last updated:** 2026-12-10 19:26 NZDT (v0.8.0)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -123,8 +123,10 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 
 * **Wallet:** your address starts with `mca1`.
 * **Pool:** for example Suprnova, `mca.suprnova.cc:8494` (GPU port).
-* **Solo, with your own node:** run [mercabridge](https://github.com/hempy420/mercabridge) next to your Mercatura node and
-  use its address as `MCA_POOL:PORT`.
+* **Solo, with your own node: [mercabridge](https://github.com/hempy420/mercabridge)**, our stratum bridge for
+  Mercatura. Run it next to your Mercatura node and use its address as `MCA_POOL:PORT`: no pool, and every block
+  your rigs find pays to your own address. mercabridge has a 0.5% developer fee, on by default; one setting turns it
+  off (see its README).
 
 ### PEPEW (PEPEPOW)
 
