@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 22:42 NZDT (v0.8.1)
+**Last updated:** 2026-12-11 11:38 NZDT (v0.8.2a)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -23,9 +23,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.8.1.tar.gz` | HiveOS |
-| `fkfc-miner-0.8.1-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.8.1-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.8.2a.tar.gz` | HiveOS |
+| `fkfc-miner-0.8.2a-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.8.2a-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -40,17 +40,18 @@ Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. H
 | RX 6900 XT, undervolted | 39.7 MH/s, ~79 W | 5.7 kH/s, ~100 W (e) | | |
 | RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.4 kH/s, ~81 W | | up to 440 MH/s, ~115 W (*) |
 | 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 373 MH/s, ~730 W (GPUs) | | | |
-| RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.95 kH/s, 177 W | 36.8 MH/s, 187 W | 180-240 MH/s, ~200 W (*) |
+| RX 6700 XT, stock (Windows) | 38.2 MH/s, ~193 W | 5.95 kH/s, 177 W | 36.8 MH/s, 187 W | 180-370 MH/s, ~200 W (*) |
 | RX 6700 XT, undervolted | | 4.3 kH/s, ~73 W | | up to 190 MH/s, ~74 W (*) |
-| Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W (e) | 2.3 kH/s, ~108 W | | 118-249 MH/s, ~140 W (*) |
+| Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W (e) | 2.3 kH/s, ~108 W | | 118-315 MH/s, ~140 W (*) |
 | AMD BC-250, board power (e) | 14.4 MH/s, ~65 W | 3.1 kH/s, ~69 W | | |
 
 (*) NEB speed depends on the network's current models, for every miner: it changes every few minutes, and on a hard
 model it can drop to half of these figures or less. Example: the same RX 6700 XT (NEB + MCA) mined 44-114 MH/s within
 one hour.
 
-(e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. HTN and PEPEW figures are from
-0.7.9, whose HTN and PEPEW code is the same as 0.8.x.
+(e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
+from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2a mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
+Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
 **Two coins on the same cards** (HiveOS, experimental; undervolted here = core 1600 MHz at 725-775 mV)
 
@@ -166,7 +167,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.1/fkfc-dual-0.8.1.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.2a/fkfc-dual-0.8.2a.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -231,7 +232,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.8.1-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.8.2a-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -254,8 +255,8 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.1/fkfc-miner-0.8.1-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.8.1-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.2a/fkfc-miner-0.8.2a-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.8.2a-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
