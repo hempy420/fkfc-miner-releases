@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 13:10 NZDT (v0.7.9)
+**Last updated:** 2026-12-10 13:20 NZDT (v0.7.9)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -35,15 +35,17 @@ Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. H
 
 | card | HTN | MCA | PEPEW | NEB |
 |---|---|---|---|---|
-| RX 6900 XT, undervolted | 39.7 MH/s, ~79 W | 5.7 kH/s, ~100 W | | |
-| RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.8 kH/s, ~85 W | | |
+| RX 6900 XT, undervolted | 39.7 MH/s, ~79 W | 5.7 kH/s, ~100 W (e) | | |
+| RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.8 kH/s, ~85 W (e) | | |
 | 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 373 MH/s, ~730 W (GPUs) | | | |
 | RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.74 kH/s, 184 W | 36.8 MH/s, 187 W | 37-94 MH/s (*) |
-| RX 6700 XT, undervolted | 9 MH/s at 40 W (735 mV) | 3.8 kH/s, ~70 W | | |
-| Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W | 2.3 kH/s, ~110 W | | |
-| AMD BC-250 (board power) | 14.4 MH/s, ~65 W | 3.1 kH/s, ~69 W | | |
+| RX 6700 XT, undervolted (e) | 9 MH/s at 40 W (735 mV) | 3.8 kH/s, ~70 W | | |
+| Radeon PRO VII, undervolted (e) | 35.3 MH/s, ~79 W | 2.3 kH/s, ~110 W | | |
+| AMD BC-250, board power (e) | 14.4 MH/s, ~65 W | 3.1 kH/s, ~69 W | | |
 
 (*) NEB speed depends on the network's current models: the same card does 37 MH/s on a hard model and 94 MH/s on an easier one.
+
+(e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.7.9. The other figures are 0.7.9 (HTN on the 10-card rig: 0.7.8, whose HTN code is the same).
 
 **Two coins on the same cards** (HiveOS, experimental; undervolted here = core 1600 MHz at 725-775 mV)
 
@@ -51,8 +53,8 @@ Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. H
 |---|---|---|
 | RX 6900 XT, undervolted | 36.0 MH/s + 2.59 kH/s, ~126 W | |
 | RX 6800 XT, undervolted | 33.0 MH/s + 2.41 kH/s, ~111 W | |
-| RX 6700 XT, undervolted | 16.4 MH/s + 2.2 kH/s | 16.7 MH/s + 2.2 kH/s |
-| RX 6700 XT, undervolted, `FOCUS=mca` | 3.2 MH/s + 3.2 kH/s | |
+| RX 6700 XT, undervolted | 16.4 MH/s + 2.2 kH/s (e) | 16.7 MH/s + 2.2 kH/s |
+| RX 6700 XT, undervolted, `FOCUS=mca` (e) | 3.2 MH/s + 3.2 kH/s | |
 | 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 336 MH/s + 24.5 kH/s at ~1,140 W (GPUs) | |
 
 `FOCUS=mca` puts MCA first in the two-coin mode. It does not pay on Radeon VII / PRO VII / MI50 cards (4.1 MH/s +
