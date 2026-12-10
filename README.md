@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 13:25 NZDT (v0.7.9)
+**Last updated:** 2026-12-10 19:25 NZDT (v0.8.0)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -11,19 +11,21 @@ Engine Byte).
 | HTN, MCA, PEPEW or NEB on its own | yes | yes | yes |
 | HTN + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | PEPEW + MCA on the same cards at the same time (experimental) | - | yes | yes |
+| NEB + MCA on the same cards at the same time (experimental) | - | yes | yes |
 
 * Backup pools with automatic fail-over: give more than one pool, best first.
 * Every share is checked on the CPU before it is sent.
-* MCA picks a smaller batch on its own when a card is short of video memory.
+* MCA picks a smaller batch on its own when a card is short of video memory, also when another miner on the same card
+  holds memory. NEB uses spare video memory to mine faster and leaves room for MCA in the two-coin mode.
 * Supported cards: Radeon RX 6000 (RDNA 2), Radeon VII / PRO VII / MI50 (Vega 20) and AMD BC-250 boards.
 
 Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.7.9.tar.gz` | HiveOS |
-| `fkfc-miner-0.7.9-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.7.9-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.8.0.tar.gz` | HiveOS |
+| `fkfc-miner-0.8.0-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.8.0-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -36,26 +38,31 @@ Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. H
 | card | HTN | MCA | PEPEW | NEB |
 |---|---|---|---|---|
 | RX 6900 XT, undervolted | 39.7 MH/s, ~79 W | 5.7 kH/s, ~100 W (e) | | |
-| RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.8 kH/s, ~85 W (e) | | |
+| RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.4 kH/s, ~81 W | | 440 MH/s, ~115 W (*) |
 | 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 373 MH/s, ~730 W (GPUs) | | | |
-| RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.74 kH/s, 184 W | 36.8 MH/s, 187 W | 37-94 MH/s (*) |
-| Radeon PRO VII, undervolted (e) | 35.3 MH/s, ~79 W | 2.3 kH/s, ~110 W | | |
+| RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.95 kH/s, 177 W | 36.8 MH/s, 187 W | 180-240 MH/s, ~200 W (*) |
+| RX 6700 XT, undervolted | | 4.3 kH/s, ~73 W | | 190 MH/s, ~74 W (*) |
+| Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W (e) | 2.3 kH/s, ~108 W | | |
 | AMD BC-250, board power (e) | 14.4 MH/s, ~65 W | 3.1 kH/s, ~69 W | | |
 
-(*) NEB speed depends on the network's current models: the same card does 37 MH/s on a hard model and 94 MH/s on an easier one.
+(*) NEB speed depends on the network's current models, for every miner: it changes every few minutes, and on a hard
+model it can drop to a fraction of these figures.
 
-(e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.7.9. The other figures are 0.7.9 (HTN on the 10-card rig: 0.7.8, whose HTN code is the same).
+(e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.0. HTN and PEPEW figures are from
+0.7.9, whose HTN and PEPEW code is the same as 0.8.0.
 
 **Two coins on the same cards** (HiveOS, experimental; undervolted here = core 1600 MHz at 725-775 mV)
 
-| card | HTN + MCA | PEPEW + MCA |
-|---|---|---|
-| RX 6900 XT, undervolted | 36.0 MH/s + 2.59 kH/s, ~126 W | |
-| RX 6800 XT, undervolted | 33.0 MH/s + 2.41 kH/s, ~111 W | |
-| RX 6700 XT, undervolted | 16.3 MH/s + 2.2 kH/s, ~80 W | 16.7 MH/s + 2.2 kH/s |
-| Radeon PRO VII, undervolted (120 W cap) | 21.0 MH/s + 1.8 kH/s, ~115 W | |
-| RX 6700 XT, undervolted, `FOCUS=mca` (e) | 3.2 MH/s + 3.2 kH/s | |
-| 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 336 MH/s + 24.5 kH/s at ~1,140 W (GPUs) | |
+| card | HTN + MCA | PEPEW + MCA | NEB + MCA |
+|---|---|---|---|
+| RX 6900 XT, undervolted | 36.0 MH/s + 2.59 kH/s, ~126 W | | |
+| RX 6800 XT, undervolted | 33.0 MH/s + 2.41 kH/s, ~111 W | | 300-345 MH/s + 3.3 kH/s, ~130 W (*) |
+| RX 6700 XT, undervolted | 16.3 MH/s + 2.2 kH/s, ~80 W | 16.7 MH/s + 2.2 kH/s | 87 MH/s + 3.3 kH/s, ~87 W (*) |
+| Radeon PRO VII, undervolted (120 W cap) | 21.0 MH/s + 1.8 kH/s, ~115 W | | |
+| RX 6700 XT, undervolted, `FOCUS=mca` (e) | 3.2 MH/s + 3.2 kH/s | | |
+| 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 336 MH/s + 24.5 kH/s at ~1,140 W (GPUs) | | |
+
+NEB + MCA needs video memory for both coins: 16 GB cards keep much more of their NEB speed than 12 GB cards.
 
 `FOCUS=mca` puts MCA first in the two-coin mode. It does not pay on Radeon VII / PRO VII / MI50 cards (4.1 MH/s +
 2.2 kH/s in place of 21.3 MH/s + 1.8 kH/s). On BC-250 boards mine one coin per board: a board that mines both loses
@@ -156,7 +163,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-dual-0.7.9.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.0/fkfc-dual-0.8.0.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash or mercahash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -177,7 +184,7 @@ MCA_USER=MCA_ADDRESS.%WORKER_NAME%
 FOCUS=mca                          (optional: MCA first)
 ```
 
-HiveOS then shows two rows, **hoohash** and **mercahash**. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
+HiveOS then shows two rows, **hoohash** and **mercahash**. NEB + MCA is set up differently: see NEB below. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
 1600 MHz and 725-775 mV; if a card stops or faults, give it a little more core voltage.
 
 **NEB.** Leave Pool URL empty and put these lines in Extra config arguments:
@@ -186,6 +193,29 @@ HiveOS then shows two rows, **hoohash** and **mercahash**. Leave the memory cloc
 NEB_POOL=NEB_POOL:PORT
 NEB_USER=NEB_ADDRESS.%WORKER_NAME%
 ```
+
+**NEB + MCA at the same time (experimental).** Add these lines to the NEB ones:
+
+```
+COIN=neb+mca
+MCA_POOL=MCA_POOL:PORT
+MCA_USER=MCA_ADDRESS.%WORKER_NAME%
+```
+
+MCA starts first; NEB follows when MCA is running and uses the video memory that is left. HiveOS shows **nebhash**
+and **mercahash**.
+
+**NEB memory (optional).** NEB uses spare video memory to mine faster. To limit it, add `NEB_ARGS=--nebmem MB`, where
+MB is the most video memory NEB may use for this, in megabytes (1000 MB is about 1 GB):
+
+| setting | effect |
+|---|---|
+| not set (normal) | the miner decides: spare memory, less when another miner on the card needs it |
+| `NEB_ARGS=--nebmem 2000` | at most 2,000 MB (about 2 GB) |
+| `NEB_ARGS=--nebmem 1000` | at most 1,000 MB (about 1 GB), for a card that runs short of memory |
+| `NEB_ARGS=--nebmem 0` | no speed-up: slower, least memory |
+
+More memory is usually faster.
 
 **Overclocks.** HTN and PEPEW: the usual Hoohash undervolt. MCA (also in the two-coin modes): leave the memory clock at
 its default (Mem clock `1000` or empty); an HTN profile with Mem clock `1` makes MCA about 8 times slower.
@@ -197,7 +227,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.7.9-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.8.0-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -220,14 +250,17 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.7.9/fkfc-miner-0.7.9-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.7.9-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.0/fkfc-miner-0.8.0-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.8.0-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
 ./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 ./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
 ```
+
+NEB on Windows and Linux takes the same optional `--nebmem MB` setting as on HiveOS (see the NEB memory table above),
+for example `--nebmem 1000` at the end of the `nebminer` line.
 
 ---
 
