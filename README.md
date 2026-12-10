@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-10 12:55 NZDT (v0.7.9)
+**Last updated:** 2026-12-10 13:10 NZDT (v0.7.9)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
 Engine Byte).
@@ -29,14 +29,15 @@ Downloads are on the [Releases](../../releases) page:
 
 ## Performance
 
-Measured on our own rigs. Undervolted means core 1600 MHz at about 715-735 mV, memory clock at default, unless noted.
+Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. HTN and PEPEW: memory clock at its lowest; MCA: memory clock at default.
 
 **One coin**
 
 | card | HTN | MCA | PEPEW | NEB |
 |---|---|---|---|---|
-| RX 6900 XT, undervolted | | 5.7 kH/s, ~100 W | | |
-| RX 6800 XT, undervolted | | 4.8 kH/s, ~85 W | | |
+| RX 6900 XT, undervolted | 39.7 MH/s, ~79 W | 5.7 kH/s, ~100 W | | |
+| RX 6800 XT, undervolted | 36.8 MH/s, ~74 W | 4.8 kH/s, ~85 W | | |
+| 10-card rig (8x RX 6800 XT, 2x RX 6900 XT), undervolted | 373 MH/s, ~730 W (GPUs) | | | |
 | RX 6700 XT, stock (Windows) | 36.0 MH/s, 190 W | 5.74 kH/s, 184 W | 36.8 MH/s, 187 W | 37-94 MH/s (*) |
 | RX 6700 XT, undervolted | 9 MH/s at 40 W (735 mV) | 3.8 kH/s, ~70 W | | |
 | Radeon PRO VII, undervolted | 35.3 MH/s, ~79 W | 2.3 kH/s, ~110 W | | |
