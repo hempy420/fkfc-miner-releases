@@ -1,14 +1,19 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-11 12:30 NZDT (v0.8.2b)
+**Last updated:** 2026-12-12 00:30 NZDT (v0.8.3)
 
-GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW) and **NEB** (Neural
-Engine Byte).
+GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
+Engine Byte), and, new and experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
+
+Quantus and NOID support is **experimental** and still being developed: expect frequent updates and changes, and
+please report problems on Discord.
 
 | mode | Windows | Linux | HiveOS |
 |---|---|---|---|
 | HTN, MCA, PEPEW or NEB on its own | yes | yes | yes |
+| QTC on its own (experimental) | yes | yes | yes |
+| NOID on its own (experimental) | - | yes | yes |
 | HTN + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | PEPEW + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | NEB + MCA on the same cards at the same time (experimental) | - | yes | yes |
@@ -23,9 +28,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.8.2b.tar.gz` | HiveOS |
-| `fkfc-miner-0.8.2b-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.8.2b-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.8.3.tar.gz` | HiveOS |
+| `fkfc-miner-0.8.3-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.8.3-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -52,6 +57,20 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.8.3, HTN on RX 6000:** about 15% faster on Windows (RX 6700 XT, stock: 38.2 -> 44.5 MH/s) and about 19% faster on
+Linux (RX 6700 XT); RX 6800 XT / 6900 XT on Linux about 22% faster and about 17% more MH per joule. It uses about
+0.5 GB more video memory per RX 6000 card. Other cards mine HTN as in 0.8.2b.
+
+**Quantus and NOID (experimental)**
+
+| card | QTC | NOID |
+|---|---|---|
+| RX 6800 XT (Linux) | about 143 MH/s | about 9.1 MH/s |
+| RX 6700 XT, stock (Windows) | about 128 MH/s | |
+| Radeon VII / PRO VII (Linux) | | about 4 MH/s |
+
+RX 6000 cards get an extra-fast Quantus mode automatically; other cards use the standard one.
 
 **Two coins on the same cards** (HiveOS, experimental; undervolted here = core 1600 MHz at 725-775 mV)
 
@@ -102,6 +121,9 @@ In the commands below, replace the parts in CAPITALS with your own:
 | `PEPEW_POOL:PORT` | your PEPEPOW Hoohash pool | `hoohash-pepew.eu.mine.zpool.ca:8335` |
 | `NEB_ADDRESS` | your NEB wallet address | `neb1...` |
 | `NEB_POOL:PORT` | your NEB pool | `au.lproute.com:3370` |
+| `QTC_ADDRESS` | your Quantus wallet address | |
+| `QTC_POOL:PORT` | your Quantus pool | `quantus.suprnova.cc:7071` |
+| `NOID_ADDRESS` | your NOID wallet address | `o1...` |
 | `WORKER` | a name for this computer | `rig1` |
 
 Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:PORT,BACKUP_POOL:PORT`).
@@ -166,12 +188,25 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
   The status line then shows `sky search: N light curves in M batches, ...`.
 * **More:** [neuralenginebyte.org](https://neuralenginebyte.org).
 
+### QTC (Quantus) - experimental
+
+* **Wallet:** your Quantus wallet address.
+* **Pool:** for example Suprnova, `quantus.suprnova.cc:7071` (low difficulty; `7072` farm, `7073` large farm), with
+  `QTC_ADDRESS.WORKER` as the user and `x` as the password.
+
+### NOID (ParanO(1)d) - experimental
+
+* **Wallet:** your address starts with `o1`.
+* **Pool:** a TLS pool, for example InnovLab: `stratum+ssl://eu.innovlab.cc:19601`.
+* Linux and HiveOS only for now (not in the Windows download yet).
+
 ---
 
 ## HiveOS
 
 All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet decides the coin (`hoosat:` HTN,
-`mca1` MCA, `neb1` NEB, `P` PEPEW), or set it with `COIN=` in Extra config arguments.
+`mca1` MCA, `neb1` NEB, `P` PEPEW), or set it with `COIN=` in Extra config arguments (`COIN=qtc` for Quantus,
+`COIN=noid` for NOID).
 
 1. **Flight sheets** → **Create new**.
 2. **Coin:** your coin. **Wallet:** your wallet. **Pool:** Configure in miner. **Miner:** Custom → **Setup Miner Config**.
@@ -179,7 +214,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.2b/fkfc-dual-0.8.2b.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.3/fkfc-dual-0.8.3.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -202,6 +237,13 @@ FOCUS=mca                          (optional: MCA first)
 
 HiveOS then shows two rows, **hoohash** and **mercahash**. NEB + MCA is set up differently: see NEB below. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
 1600 MHz and 725-775 mV; if a card stops or faults, give it a little more core voltage.
+
+**Quantus (experimental).** Your Quantus address in the wallet template, your Quantus pool in Pool URL (for example
+`stratum+tcp://quantus.suprnova.cc:7071`), and `COIN=qtc` in Extra config arguments. Optional: `QTC_ARGS=...` for
+extra `qtcminer` options.
+
+**NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
+`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
 
 **NEB.** Set it up like any other coin: your NEB pool in Pool URL and `NEB_ADDRESS.%WORKER_NAME%` as the wallet
 template. Or leave Pool URL and the wallet empty and put these lines in Extra config arguments:
@@ -244,7 +286,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.8.2b-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.8.3-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -252,6 +294,7 @@ two-coin modes.
 | HTN | `start-htn.bat` |
 | MCA | `start-merca.bat` |
 | PEPEW | `start-pepew.bat` |
+| QTC (experimental) | `start-qtc.bat` |
 
 Or from **Command Prompt**, in the miner folder:
 
@@ -260,6 +303,7 @@ fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 fkfcminer.exe -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
 mercaminer.exe -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
+qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
 ```
 
 ## Linux
@@ -267,13 +311,15 @@ nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.2b/fkfc-miner-0.8.2b-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.8.2b-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.3/fkfc-miner-0.8.3-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.8.3-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
 ./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 ./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
+./qtcminer -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
+./noidminer-amd -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER
 ```
 
 NEB on Windows and Linux takes the same optional `--nebmem MB` setting as on HiveOS (see the NEB memory table above),
