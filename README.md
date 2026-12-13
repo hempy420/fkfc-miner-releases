@@ -20,8 +20,8 @@ please report problems on Discord.
 
 * Backup pools with automatic fail-over: give more than one pool, best first.
 * Every share is checked on the CPU before it is sent.
-* MCA picks a smaller batch on its own when a card is short of video memory, also when another miner on the same card
-  holds memory. NEB uses spare video memory to mine faster and leaves room for MCA in the two-coin mode.
+* MCA adjusts on its own when a card is short of video memory, also when another miner on the same card
+  holds memory. NEB leaves room for MCA in the two-coin mode.
 * Supported cards: Radeon RX 6000 (RDNA 2), Radeon VII / PRO VII / MI50 (Vega 20) and AMD BC-250 boards.
 
 Downloads are on the [Releases](../../releases) page:
