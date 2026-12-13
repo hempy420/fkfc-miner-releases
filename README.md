@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-13 15:50 NZDT (v0.8.4a)
+**Last updated:** 2026-12-14 01:09 NZDT (v0.8.5)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
 Engine Byte), and, new and experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
@@ -28,9 +28,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.8.4a.tar.gz` | HiveOS |
-| `fkfc-miner-0.8.4a-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.8.4a-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.8.5.tar.gz` | HiveOS |
+| `fkfc-miner-0.8.5-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.8.5-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -57,6 +57,8 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.8.5:** MCA boost: on 16 GB cards Mercatura is about 15% faster (RX 6900 XT 6.71 -> 7.75 kH/s), automatic when MCA mines alone on Linux and HiveOS (`-nomcaboost` / `MCA_BOOST=0` turns it off). NEB about 1.5% faster on RX 6000.
 
 **0.8.4a:** fixes Mercatura (MCA) shares rejected on public pools; mining MCA on a pool needs this version.
 
@@ -221,7 +223,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.4a/fkfc-dual-0.8.4a.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.5/fkfc-dual-0.8.5.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -293,7 +295,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.8.4a-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.8.5-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -318,8 +320,8 @@ qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.4a/fkfc-miner-0.8.4a-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.8.4a-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.5/fkfc-miner-0.8.5-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.8.5-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
