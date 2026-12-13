@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-14 12:07 NZDT (v0.8.6)
+**Last updated:** 2026-12-14 12:25 NZDT (v0.8.6)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
 Engine Byte), and, new and experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
