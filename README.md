@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-14 12:25 NZDT (v0.8.6)
+**Last updated:** 2026-12-15 19:50 NZDT (v0.8.7)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
 Engine Byte), and, new and experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
@@ -28,9 +28,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.8.6.tar.gz` | HiveOS |
-| `fkfc-miner-0.8.6-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.8.6-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.8.7.tar.gz` | HiveOS |
+| `fkfc-miner-0.8.7-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.8.7-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -57,6 +57,8 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.8.7:** HTN + MCA dual mining: HTN +7% (RX 6700 XT rig, MCA +3%) to +13% (RX 6900 XT rig, MCA -5%). MCA beside Quantus +14% (HiveOS); Windows MCA alone +2.4%; Radeon VII / MI50 MCA 0.9 -> 2.5-2.7 kH/s. Quantus +2-3% on RX 6000. NEB + MCA on 16 GB cards fixed. HTN switches to new jobs faster on pools that reject late shares.
 
 **0.8.6 (please update if you mine MCA):** fixes MCA cards repeating work they had already done each time the pool re-sent the job or changed the share difficulty (on our dual-mining rig 0.8.5 delivered about a third of its MCA work as new work; 0.8.6 all of it). A share is never sent twice. MCA mined alone is about 9% faster on RX 6900 XT and RX 6700 XT (Linux and HiveOS).
 
@@ -225,7 +227,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.6/fkfc-dual-0.8.6.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.7/fkfc-dual-0.8.7.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -297,7 +299,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.8.6-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.8.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -322,8 +324,8 @@ qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.6/fkfc-miner-0.8.6-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.8.6-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.7/fkfc-miner-0.8.7-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.8.7-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
