@@ -1,10 +1,10 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-18 19:50 NZDT (v0.8.8)
+**Last updated:** 2026-12-20 01:00 NZDT (v0.9.0)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
-Engine Byte), and, new and experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
+Engine Byte), **TRAI** (Tenrai, new in 0.9.0), and, experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
 
 Quantus and NOID support is **experimental** and still being developed: expect frequent updates and changes, and
 please report problems on Discord.
@@ -12,6 +12,7 @@ please report problems on Discord.
 | mode | Windows | Linux | HiveOS |
 |---|---|---|---|
 | HTN, MCA, PEPEW or NEB on its own | yes | yes | yes |
+| TRAI on its own | yes | yes | yes |
 | QTC on its own (experimental) | yes | yes | yes |
 | NOID on its own (experimental) | - | yes | yes |
 | HTN + MCA on the same cards at the same time (experimental) | - | yes | yes |
@@ -28,9 +29,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.8.8.tar.gz` | HiveOS |
-| `fkfc-miner-0.8.8-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.8.8-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.0.tar.gz` | HiveOS |
+| `fkfc-miner-0.9.0-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.0-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -57,6 +58,21 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.0:** new coin Tenrai (TRAI), see the table below. Quantus faster: RX 6700 XT 166 -> 172 MH/s (+3.8%, Windows), Radeon VII / PRO VII / MI50 about +6%. AMD BC-250 boards mine TRAI. HiveOS: a restart waits for the previous miner to let go of the cards. HTN, MCA, PEPEW, NEB and NOID unchanged.
+
+**Tenrai (TRAI)**
+
+| card | TRAI |
+|---|---|
+| RX 6900 XT (HiveOS) | 3.29 MH/s |
+| RX 6800 XT / 6900 XT, 10-card rig (HiveOS) | 32.9 MH/s |
+| RX 6700 XT, stock (Windows) | 2.48 MH/s |
+| RX 6700 XT (HiveOS) | 2.15 MH/s |
+| Radeon VII / PRO VII / MI50 (Linux) | 2.20 MH/s |
+| AMD BC-250, board power | 1.7 MH/s, ~82 W (1.8 MH/s at 85-88 W until the board reaches 85 C) |
+
+Blocks you find show "FKFC-Miner" as the miner tag in the Tenrai explorer; `-tag text` sets your own (up to 20 characters).
 
 **0.8.8:** Quantus (QTC) faster: RX 6900 XT about 175 -> 203 MH/s per card (+16%, HiveOS), RX 6700 XT 144 -> 165 MH/s (+15%, Windows); quicker job switching; Windows Quantus + MCA in one miner: Quantus +46%. HiveOS: a stuck screen window can no longer stall a miner. HTN, MCA, PEPEW, NEB and NOID unchanged.
 
@@ -139,6 +155,8 @@ In the commands below, replace the parts in CAPITALS with your own:
 | `QTC_ADDRESS` | your Quantus wallet address | |
 | `QTC_POOL:PORT` | your Quantus pool | `quantus.suprnova.cc:7071` |
 | `NOID_ADDRESS` | your NOID wallet address | `o1...` |
+| `TRAI_ADDRESS` | your Tenrai wallet address | `trai1...` |
+| `TRAI_POOL:PORT` | your Tenrai pool or stratum bridge | `trai.suprnova.cc:8684` |
 | `WORKER` | a name for this computer | `rig1` |
 
 Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:PORT,BACKUP_POOL:PORT`).
@@ -209,6 +227,12 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 * **Pool:** for example Suprnova, `quantus.suprnova.cc:7071` (low difficulty; `7072` farm, `7073` large farm), with
   `QTC_ADDRESS.WORKER` as the user and `x` as the password.
 
+### TRAI (Tenrai)
+
+* **Wallet:** your address starts with `trai1`.
+* **Pool:** for example Suprnova, `trai.suprnova.cc:8684` (GPU port, plain `stratum+tcp`), with `TRAI_ADDRESS.WORKER`
+  as the user (worker names: up to 24 letters, digits, `-` or `_`). Or a Tenrai stratum bridge next to your own node.
+
 ### NOID (ParanO(1)d) - experimental
 
 * **Wallet:** your address starts with `o1`.
@@ -221,7 +245,7 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 
 All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet decides the coin (`hoosat:` HTN,
 `mca1` MCA, `neb1` NEB, `P` PEPEW), or set it with `COIN=` in Extra config arguments (`COIN=qtc` for Quantus,
-`COIN=noid` for NOID).
+`COIN=noid` for NOID, `COIN=trai` for Tenrai; a `trai1` wallet picks Tenrai by itself).
 
 1. **Flight sheets** → **Create new**.
 2. **Coin:** your coin. **Wallet:** your wallet. **Pool:** Configure in miner. **Miner:** Custom → **Setup Miner Config**.
@@ -229,7 +253,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.8/fkfc-dual-0.8.8.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.0/fkfc-dual-0.9.0.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -256,6 +280,11 @@ HiveOS then shows two rows, **hoohash** and **mercahash**. NEB + MCA is set up d
 **Quantus (experimental).** Your Quantus address in the wallet template, your Quantus pool in Pool URL (for example
 `stratum+tcp://quantus.suprnova.cc:7071`), and `COIN=qtc` in Extra config arguments. Optional: `QTC_ARGS=...` for
 extra `qtcminer` options.
+
+**Tenrai (TRAI).** Your Tenrai address (`trai1...`) in the wallet template and your Tenrai pool in Pool URL (for example
+`stratum+tcp://trai.suprnova.cc:8684`). Optional: `TRAI_ARGS=...` for extra `tenqminer` options, for example
+`TRAI_ARGS=-d 0,2` (only cards 0 and 2) or `TRAI_ARGS=-tag MyRig`. HiveOS shows **tenq**. Tenrai reads memory hard:
+cards draw more power than on HTN, so check your power supply has headroom.
 
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
 `COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
@@ -301,7 +330,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.8.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.0-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -309,6 +338,7 @@ two-coin modes.
 | HTN | `start-htn.bat` |
 | MCA | `start-merca.bat` |
 | PEPEW | `start-pepew.bat` |
+| TRAI | `start-trai.bat` |
 | QTC (experimental) | `start-qtc.bat` |
 
 Or from **Command Prompt**, in the miner folder:
@@ -319,15 +349,19 @@ fkfcminer.exe -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
 mercaminer.exe -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
 nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
 qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
+tenqminer.exe -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
 ```
+
+Windows Defender may flag `tenqminer.exe` as a threat (a false positive on a new, unsigned program). If it does, allow it
+in Windows Security (Protection history -> Allow on device) or add an exclusion for the file.
 
 ## Linux
 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.8.8/fkfc-miner-0.8.8-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.8.8-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.0/fkfc-miner-0.9.0-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.0-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
@@ -335,7 +369,11 @@ cd fkfc-miner-linux
 ./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
 ./qtcminer -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
 ./noidminer-amd -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER
+./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
 ```
+
+BC-250 boards (Mesa rusticl): set `RUSTICL_ENABLE=radeonsi` for the miner, for example
+`RUSTICL_ENABLE=radeonsi ./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER`.
 
 NEB on Windows and Linux takes the same optional `--nebmem MB` setting as on HiveOS (see the NEB memory table above),
 for example `--nebmem 1000` at the end of the `nebminer` line.
