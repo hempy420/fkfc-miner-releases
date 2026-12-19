@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-20 01:00 NZDT (v0.9.0)
+**Last updated:** 2026-12-20 09:40 NZDT (v0.9.1)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
 Engine Byte), **TRAI** (Tenrai, new in 0.9.0), and, experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
@@ -29,9 +29,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.0.tar.gz` | HiveOS |
-| `fkfc-miner-0.9.0-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.0-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.1.tar.gz` | HiveOS |
+| `fkfc-miner-0.9.1-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.1-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -59,18 +59,20 @@ one hour.
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
+**0.9.1:** Tenrai (TRAI) faster: RX 6900 XT 3.29 -> 3.51 MH/s (+6.7%, HiveOS), RX 6700 XT 2.15 -> 2.49 MH/s (+16%, HiveOS) and 2.48 -> 2.71 MH/s (+9%, Windows), Radeon VII / PRO VII / MI50 2.20 -> 2.48 MH/s (+13%), AMD BC-250 1.8 -> 2.1 MH/s (+17%). HTN, MCA, PEPEW, QTC, NEB and NOID unchanged.
+
 **0.9.0:** new coin Tenrai (TRAI), see the table below. Quantus faster: RX 6700 XT 166 -> 172 MH/s (+3.8%, Windows), Radeon VII / PRO VII / MI50 about +6%. AMD BC-250 boards mine TRAI. HiveOS: a restart waits for the previous miner to let go of the cards. HTN, MCA, PEPEW, NEB and NOID unchanged.
 
 **Tenrai (TRAI)**
 
 | card | TRAI |
 |---|---|
-| RX 6900 XT (HiveOS) | 3.29 MH/s |
-| RX 6800 XT / 6900 XT, 10-card rig (HiveOS) | 32.9 MH/s |
-| RX 6700 XT, stock (Windows) | 2.48 MH/s |
-| RX 6700 XT (HiveOS) | 2.15 MH/s |
-| Radeon VII / PRO VII / MI50 (Linux) | 2.20 MH/s |
-| AMD BC-250, board power | 1.7 MH/s, ~82 W (1.8 MH/s at 85-88 W until the board reaches 85 C) |
+| RX 6900 XT (HiveOS) | 3.51 MH/s |
+| RX 6800 XT / 6900 XT, 10-card rig (HiveOS) | 35.1 MH/s |
+| RX 6700 XT, stock (Windows) | 2.71 MH/s |
+| RX 6700 XT (HiveOS, core 1600 MHz) | 2.49 MH/s |
+| Radeon VII / PRO VII / MI50 (Linux) | 2.48 MH/s |
+| AMD BC-250 | 2.1 MH/s while the board is cool; less once the chip reaches 85 C and slows down |
 
 Blocks you find show "FKFC-Miner" as the miner tag in the Tenrai explorer; `-tag text` sets your own (up to 20 characters).
 
@@ -253,7 +255,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.0/fkfc-dual-0.9.0.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.1/fkfc-dual-0.9.1.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -330,7 +332,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.9.0-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.1-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -360,8 +362,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.0/fkfc-miner-0.9.0-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.0-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.1/fkfc-miner-0.9.1-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.1-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
