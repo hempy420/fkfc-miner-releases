@@ -59,7 +59,7 @@ one hour.
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
-**0.9.1:** Tenrai (TRAI) faster: RX 6900 XT 3.29 -> 3.51 MH/s (+6.7%, HiveOS), RX 6700 XT 2.15 -> 2.49 MH/s (+16%, HiveOS) and 2.48 -> 2.71 MH/s (+9%, Windows), Radeon VII / PRO VII / MI50 2.20 -> 2.48 MH/s (+13%), AMD BC-250 1.8 -> 2.1 MH/s (+17%). HTN, MCA, PEPEW, QTC, NEB and NOID unchanged.
+**0.9.1:** Tenrai (TRAI) faster: RX 6900 XT 3.29 -> 3.51 MH/s (+6.7%, HiveOS, core 1600 MHz), RX 6700 XT 2.15 -> 2.49 MH/s (+16%, HiveOS, core 1600 MHz) and 2.48 -> 2.71 MH/s (+9%, Windows, stock clocks), Radeon VII / PRO VII / MI50 2.20 -> 2.48 MH/s (+13%, MI50 at a 130 W power limit), AMD BC-250 1.8 -> 2.1 MH/s (+17%). HTN, MCA, PEPEW, QTC, NEB and NOID unchanged.
 
 **0.9.0:** new coin Tenrai (TRAI), see the table below. Quantus faster: RX 6700 XT 166 -> 172 MH/s (+3.8%, Windows), Radeon VII / PRO VII / MI50 about +6%. AMD BC-250 boards mine TRAI. HiveOS: a restart waits for the previous miner to let go of the cards. HTN, MCA, PEPEW, NEB and NOID unchanged.
 
@@ -67,11 +67,11 @@ Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
 | card | TRAI |
 |---|---|
-| RX 6900 XT (HiveOS) | 3.51 MH/s |
-| RX 6800 XT / 6900 XT, 10-card rig (HiveOS) | 35.1 MH/s |
-| RX 6700 XT, stock (Windows) | 2.71 MH/s |
+| RX 6900 XT (HiveOS, core 1600 MHz) | 3.51 MH/s |
+| RX 6800 XT / 6900 XT, 10-card rig (HiveOS, core 1600 MHz) | 35.1 MH/s |
+| RX 6700 XT, stock clocks (Windows) | 2.71 MH/s |
 | RX 6700 XT (HiveOS, core 1600 MHz) | 2.49 MH/s |
-| Radeon VII / PRO VII / MI50 (Linux) | 2.48 MH/s |
+| Radeon VII / PRO VII / MI50 (MI50 on HiveOS, 130 W power limit) | 2.48 MH/s |
 | AMD BC-250 | 2.1 MH/s while the board is cool; less once the chip reaches 85 C and slows down |
 
 Blocks you find show "FKFC-Miner" as the miner tag in the Tenrai explorer; `-tag text` sets your own (up to 20 characters).
