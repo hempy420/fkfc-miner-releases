@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-20 15:30 NZDT (v0.9.2)
+**Last updated:** 2026-12-20 22:30 NZDT (v0.9.3)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
 Engine Byte), **TRAI** (Tenrai), **z0** (QPoW, new in 0.9.2), and, experimental, **QTC** (Quantus) and **NOID**
@@ -32,9 +32,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.2.tar.gz` | HiveOS |
-| `fkfc-miner-0.9.2-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.2-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.3.tar.gz` | HiveOS |
+| `fkfc-miner-0.9.3-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.3-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -61,6 +61,8 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.3:** z0 / Quantus much faster when mined together with Tenrai or Mercatura; 10 x RX 6800 XT / 6900 XT (HiveOS, core 1600 MHz) at `TRAI_SHARE=50`: 32.5 MH/s Tenrai + 979 MH/s z0 (0.9.2: 33.0 + 555). Single-coin speeds unchanged.
 
 **0.9.2:** new coin z0 (QPoW): RX 6900 XT about 200 MH/s (HiveOS, core 1600 MHz). New (experimental): Tenrai + z0 or Tenrai + Quantus on the same cards; 6 x RX 6900 XT (HiveOS, core 1600 MHz) at `TRAI_SHARE=40`: 16.2 MH/s Tenrai + 716 MH/s z0 (Tenrai alone 21.3 MH/s). Tenrai starts mining sooner after a restart; other coins unchanged.
 
@@ -308,7 +310,18 @@ address) and the pool website in Pool URL (`https://pool.z0.network`, `https://m
 
 **Tenrai + z0 or Tenrai + Quantus (experimental).** Use the z0 (or Quantus) flight sheet above and add to Extra config
 arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%`.
-Optional `TRAI_SHARE=` (10-100, default 50) is how much of each card Tenrai keeps: lower gives more of the other coin.
+
+`TRAI_SHARE=<percent>` (optional, in Extra config) splits each card between Tenrai and the other coin:
+
+- Applies only to `COIN=z0+trai` and `COIN=qtc+trai` (and the Windows `start-z0-trai.bat` / `start-qtc-trai.bat`).
+  It does nothing when one coin is mined on its own, and not in the Mercatura pairs.
+- It is the part of every card Tenrai keeps; z0 or Quantus gets the rest. Values 10 to 100, default **50** (used when
+  the line is left out or the value is outside 10-100).
+- Lower = more z0/Quantus, less Tenrai, less power. Higher = more Tenrai, less z0/Quantus, more power. At 100 the other
+  coin only gets what Tenrai leaves idle.
+- A higher share keeps the cards' memory busier, so the rig draws more power: on our 10-card rig 50 drew about 6% more
+  than 40 and earned about 8% more after power (December 2026 prices). If PSUs, wiring or cooling are the limit, use a
+  lower number. The best split follows the two coins' prices: change it in steps of 10 and compare income after power.
 
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
 `COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
@@ -354,7 +367,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.9.2-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.3-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
