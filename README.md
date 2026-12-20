@@ -1,10 +1,11 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-20 09:40 NZDT (v0.9.1)
+**Last updated:** 2026-12-20 15:30 NZDT (v0.9.2)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
-Engine Byte), **TRAI** (Tenrai, new in 0.9.0), and, experimental, **QTC** (Quantus) and **NOID** (ParanO(1)d).
+Engine Byte), **TRAI** (Tenrai), **z0** (QPoW, new in 0.9.2), and, experimental, **QTC** (Quantus) and **NOID**
+(ParanO(1)d).
 
 Quantus and NOID support is **experimental** and still being developed: expect frequent updates and changes, and
 please report problems on Discord.
@@ -14,10 +15,12 @@ please report problems on Discord.
 | HTN, MCA, PEPEW or NEB on its own | yes | yes | yes |
 | TRAI on its own | yes | yes | yes |
 | QTC on its own (experimental) | yes | yes | yes |
+| z0 on its own | yes | yes | yes |
 | NOID on its own (experimental) | - | yes | yes |
 | HTN + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | PEPEW + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | NEB + MCA on the same cards at the same time (experimental) | - | yes | yes |
+| TRAI + z0 or TRAI + QTC on the same cards at the same time (experimental) | yes | yes | yes |
 
 * Backup pools with automatic fail-over: give more than one pool, best first.
 * Every share is checked on the CPU before it is sent.
@@ -29,9 +32,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.1.tar.gz` | HiveOS |
-| `fkfc-miner-0.9.1-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.1-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.2.tar.gz` | HiveOS |
+| `fkfc-miner-0.9.2-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.2-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -58,6 +61,8 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.2:** new coin z0 (QPoW): RX 6900 XT about 200 MH/s (HiveOS, core 1600 MHz). New (experimental): Tenrai + z0 or Tenrai + Quantus on the same cards; 6 x RX 6900 XT (HiveOS, core 1600 MHz) at `TRAI_SHARE=40`: 16.2 MH/s Tenrai + 716 MH/s z0 (Tenrai alone 21.3 MH/s). Tenrai starts mining sooner after a restart; other coins unchanged.
 
 **0.9.1:** Tenrai (TRAI) faster: RX 6900 XT 3.29 -> 3.51 MH/s (+6.7%, HiveOS, core 1600 MHz), RX 6700 XT 2.15 -> 2.49 MH/s (+16%, HiveOS, core 1600 MHz) and 2.48 -> 2.71 MH/s (+9%, Windows, stock clocks), Radeon VII / PRO VII / MI50 2.20 -> 2.48 MH/s (+13%, MI50 at a 130 W power limit), AMD BC-250 1.8 -> 2.1 MH/s (+17%). HTN, MCA, PEPEW, QTC, NEB and NOID unchanged.
 
@@ -159,6 +164,8 @@ In the commands below, replace the parts in CAPITALS with your own:
 | `NOID_ADDRESS` | your NOID wallet address | `o1...` |
 | `TRAI_ADDRESS` | your Tenrai wallet address | `trai1...` |
 | `TRAI_POOL:PORT` | your Tenrai pool or stratum bridge | `trai.suprnova.cc:8684` |
+| `Z0_LONG_ADDRESS` | your **long** z0 wallet address (about 2,870 characters, starts `z01`) | |
+| `Z0_POOL_WEBSITE` | your z0 pool's website | `https://pool.z0.network` |
 | `WORKER` | a name for this computer | `rig1` |
 
 Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:PORT,BACKUP_POOL:PORT`).
@@ -235,6 +242,13 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 * **Pool:** for example Suprnova, `trai.suprnova.cc:8684` (GPU port, plain `stratum+tcp`), with `TRAI_ADDRESS.WORKER`
   as the user (worker names: up to 24 letters, digits, `-` or `_`). Or a Tenrai stratum bridge next to your own node.
 
+### z0 (QPoW)
+
+* **Wallet:** use your **long** z0 address (about 2,870 characters). It works on every z0 pool. pool.z0.network does
+  not accept the short `z01...` address (59 characters) and refuses the login; miners.science takes either.
+* **Pool:** give the pool's **website**, not a stratum port: `https://pool.z0.network`, `https://miners.science/z0`
+  or `https://miners.science/z0/solo`. The miner connects to the pool through it.
+
 ### NOID (ParanO(1)d) - experimental
 
 * **Wallet:** your address starts with `o1`.
@@ -288,6 +302,14 @@ extra `qtcminer` options.
 `TRAI_ARGS=-d 0,2` (only cards 0 and 2) or `TRAI_ARGS=-tag MyRig`. HiveOS shows **tenq**. Tenrai reads memory hard:
 cards draw more power than on HTN, so check your power supply has headroom.
 
+**z0.** Your **long** z0 address in the wallet template (`Z0_LONG_ADDRESS.%WORKER_NAME%`; not the short `z01...`
+address) and the pool website in Pool URL (`https://pool.z0.network`, `https://miners.science/z0` or
+`https://miners.science/z0/solo`). HiveOS shows **qpow**.
+
+**Tenrai + z0 or Tenrai + Quantus (experimental).** Use the z0 (or Quantus) flight sheet above and add to Extra config
+arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%`.
+Optional `TRAI_SHARE=` (10-100, default 50) is how much of each card Tenrai keeps: lower gives more of the other coin.
+
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
 `COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
 
@@ -332,7 +354,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.9.1-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.2-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -342,6 +364,8 @@ two-coin modes.
 | PEPEW | `start-pepew.bat` |
 | TRAI | `start-trai.bat` |
 | QTC (experimental) | `start-qtc.bat` |
+| z0 (long address) | `start-z0.bat` |
+| TRAI + z0 / TRAI + QTC (experimental) | `start-z0-trai.bat` / `start-qtc-trai.bat` |
 
 Or from **Command Prompt**, in the miner folder:
 
