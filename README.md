@@ -170,8 +170,10 @@ Put each setting on its own line. More HiveOS notes (overclocks, NEB memory, log
 ### QBQ (QUBIQOIN)
 
 * **Wallet:** your address starts with `qbq1`.
-* **Pool:** a QUBIQOIN pool or a QUBIQOIN stratum bridge next to your own node (`host:port`), with
-  `QBQ_ADDRESS.WORKER` as the user.
+* **Solo, with your own node:** run `qubiqoind` and [qubiqoin-bridge](https://github.com/MattF42/qubiqoin-bridge)
+  next to it (no bridge fee), then use the bridge's address as `QBQ_POOL:PORT` (its default port is `3333`, for
+  example `192.168.1.50:3333`), with `QBQ_ADDRESS.WORKER` as the user. Each block you find pays to that address.
+* **Pool:** any QUBIQOIN stratum pool, with `QBQ_ADDRESS.WORKER` as the user.
 * Each card needs a little over 2 GB of video memory for the QBQ dataset; it is built in a few seconds at the start.
 
 ### NOID (ParanO(1)d) - experimental
