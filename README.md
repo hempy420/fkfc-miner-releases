@@ -1,10 +1,10 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-20 22:30 NZDT (v0.9.3)
+**Last updated:** 2026-12-22 NZDT (v0.9.5)
 
 GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
-Engine Byte), **TRAI** (Tenrai), **z0** (QPoW, new in 0.9.2), and, experimental, **QTC** (Quantus) and **NOID**
+Engine Byte), **TRAI** (Tenrai), **z0** (QPoW), **QBQ** (QUBIQOIN, new in 0.9.5), and, experimental, **QTC** (Quantus) and **NOID**
 (ParanO(1)d).
 
 Quantus and NOID support is **experimental** and still being developed: expect frequent updates and changes, and
@@ -21,6 +21,12 @@ please report problems on Discord.
 | PEPEW + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | NEB + MCA on the same cards at the same time (experimental) | - | yes | yes |
 | TRAI + z0 or TRAI + QTC on the same cards at the same time (experimental) | yes | yes | yes |
+| QBQ on its own (new) | yes | yes | yes |
+| QBQ + z0 or QBQ + QTC on the same cards at the same time (new) | yes | yes | yes |
+
+**One command for every coin and pair** (new in 0.9.5): `fkfc -a COIN -o POOL -u ADDRESS.WORKER`, or for two coins
+`fkfc -a COIN+COIN -o POOL -u ADDRESS.WORKER -o2 POOL2 -u2 ADDRESS2.WORKER`. `fkfc -h` lists everything. Every pool
+now sees the miner as **FKFC-Miner**.
 
 * Backup pools with automatic fail-over: give more than one pool, best first.
 * Every share is checked on the CPU before it is sent.
@@ -32,9 +38,9 @@ Downloads are on the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.3.tar.gz` | HiveOS |
-| `fkfc-miner-0.9.3-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.3-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.5.tar.gz` | HiveOS |
+| `fkfc-miner-0.9.5-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.5-windows-x64.zip` | Windows 10 / 11 |
 
 ---
 
@@ -61,6 +67,20 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.5:** new coin QUBIQOIN (QBQ), on its own or together with z0 or Quantus on the same cards. One command (`fkfc`)
+for every coin and pair. Other coins unchanged.
+
+**QUBIQOIN (QBQ)**
+
+| card | QBQ on its own | QBQ + z0 on the same cards |
+|---|---|---|
+| 6 x RX 6900 XT (HiveOS, core 1600 MHz, memory 1000 MHz) | 346 MH/s | 345 MH/s QBQ + 1,023 MH/s z0 |
+| 6 x RX 6900 XT, with `-eco` | | 317 MH/s QBQ + 1,051 MH/s z0 |
+| RX 6700 XT, stock (Windows) | 45.8 MH/s, ~171 W | |
+
+The same six cards mine 1,267 MH/s z0 on their own: together they keep almost all of QBQ and about 80% of z0. QBQ
+speed follows the memory clock; `-eco` gives up a little QBQ for more z0 and is easier on memory temperatures.
 
 **0.9.3:** z0 / Quantus much faster when mined together with Tenrai or Mercatura; 10 x RX 6800 XT / 6900 XT (HiveOS, core 1600 MHz) at `TRAI_SHARE=50`: 32.5 MH/s Tenrai + 979 MH/s z0 (0.9.2: 33.0 + 555). Single-coin speeds unchanged.
 
@@ -166,6 +186,8 @@ In the commands below, replace the parts in CAPITALS with your own:
 | `NOID_ADDRESS` | your NOID wallet address | `o1...` |
 | `TRAI_ADDRESS` | your Tenrai wallet address | `trai1...` |
 | `TRAI_POOL:PORT` | your Tenrai pool or stratum bridge | `trai.suprnova.cc:8684` |
+| `QBQ_ADDRESS` | your QUBIQOIN wallet address | `qbq1...` |
+| `QBQ_POOL:PORT` | your QUBIQOIN pool or stratum bridge | `192.168.1.50:4444` |
 | `Z0_LONG_ADDRESS` | your **long** z0 wallet address (about 2,870 characters, starts `z01`) | |
 | `Z0_POOL_WEBSITE` | your z0 pool's website | `https://pool.z0.network` |
 | `WORKER` | a name for this computer | `rig1` |
@@ -251,6 +273,13 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 * **Pool:** give the pool's **website**, not a stratum port: `https://pool.z0.network`, `https://miners.science/z0`
   or `https://miners.science/z0/solo`. The miner connects to the pool through it.
 
+### QBQ (QUBIQOIN)
+
+* **Wallet:** your address starts with `qbq1`.
+* **Pool:** a QUBIQOIN pool or a QUBIQOIN stratum bridge next to your own node (`host:port`), with
+  `QBQ_ADDRESS.WORKER` as the user.
+* Each card needs a little over 2 GB of video memory for the QBQ dataset; it is built in a few seconds at the start.
+
 ### NOID (ParanO(1)d) - experimental
 
 * **Wallet:** your address starts with `o1`.
@@ -263,7 +292,7 @@ Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:P
 
 All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet decides the coin (`hoosat:` HTN,
 `mca1` MCA, `neb1` NEB, `P` PEPEW), or set it with `COIN=` in Extra config arguments (`COIN=qtc` for Quantus,
-`COIN=noid` for NOID, `COIN=trai` for Tenrai; a `trai1` wallet picks Tenrai by itself).
+`COIN=noid` for NOID, `COIN=trai` for Tenrai, `COIN=qbq` for QUBIQOIN; a `trai1` or `qbq1` wallet picks its coin by itself).
 
 1. **Flight sheets** → **Create new**.
 2. **Coin:** your coin. **Wallet:** your wallet. **Pool:** Configure in miner. **Miner:** Custom → **Setup Miner Config**.
@@ -271,7 +300,7 @@ All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.1/fkfc-dual-0.9.1.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-dual-0.9.5.tar.gz
 Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
 Wallet and worker template:  ADDRESS.%WORKER_NAME%
 Pool URL:                    stratum+tcp://POOL:PORT
@@ -323,6 +352,20 @@ arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `T
   than 40 and earned about 8% more after power (December 2026 prices). If PSUs, wiring or cooling are the limit, use a
   lower number. The best split follows the two coins' prices: change it in steps of 10 and compare income after power.
 
+**QUBIQOIN (QBQ).** Your QUBIQOIN address in the wallet template (`QBQ_ADDRESS.%WORKER_NAME%`) and your QUBIQOIN pool
+or bridge in Pool URL (`stratum+tcp://QBQ_POOL:PORT`). HiveOS shows **kryptohash**.
+
+**QUBIQOIN + z0 or QUBIQOIN + Quantus.** Use the z0 (or Quantus) flight sheet above and add to Extra config arguments:
+
+```
+COIN=z0+qbq                        (or COIN=qtc+qbq)
+QBQ_POOL=QBQ_POOL:PORT
+QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%
+QBQ_ARGS=-eco                      (optional: a lighter QBQ share, more z0/Quantus, cooler memory)
+```
+
+QUBIQOIN sets up the cards first (about 10 seconds), then z0 or Quantus starts. HiveOS shows two rows.
+
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
 `COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
 
@@ -367,7 +410,7 @@ two-coin modes.
 
 ## Windows
 
-1. Download `fkfc-miner-0.9.3-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.5-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -379,8 +422,18 @@ two-coin modes.
 | QTC (experimental) | `start-qtc.bat` |
 | z0 (long address) | `start-z0.bat` |
 | TRAI + z0 / TRAI + QTC (experimental) | `start-z0-trai.bat` / `start-qtc-trai.bat` |
+| QBQ | `start-qbq.bat` |
+| QBQ + z0 | `start-z0-qbq.bat` |
 
-Or from **Command Prompt**, in the miner folder:
+Or from **Command Prompt**, in the miner folder, with one command for any coin or pair (`fkfc.exe -h` lists them):
+
+```
+fkfc.exe -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
+fkfc.exe -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
+fkfc.exe -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50
+```
+
+The single-coin programs still work as before:
 
 ```
 fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
@@ -399,9 +452,12 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.1/fkfc-miner-0.9.1-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.1-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-miner-0.9.5-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.5-linux-x64.tar.gz
 cd fkfc-miner-linux
+./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
+./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
+./fkfc -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER
 ./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
 ./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
 ./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
