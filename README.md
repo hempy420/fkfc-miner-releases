@@ -3,46 +3,345 @@
 
 **Last updated:** 2026-12-22 NZDT (v0.9.5)
 
-GPU miner for AMD cards. It mines **HTN** (Hoosat), **MCA** (Mercatura), **PEPEW** (PEPEPOW), **NEB** (Neural
-Engine Byte), **TRAI** (Tenrai), **z0** (QPoW), **QBQ** (QUBIQOIN, new in 0.9.5), and, experimental, **QTC** (Quantus) and **NOID**
-(ParanO(1)d).
+GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
+**PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ** (new in 0.9.5), and, experimental, **QTC** and **NOID**. Two coins can
+run on the same cards at the same time.
 
-Quantus and NOID support is **experimental** and still being developed: expect frequent updates and changes, and
-please report problems on Discord.
+## Download
 
-| mode | Windows | Linux | HiveOS |
-|---|---|---|---|
-| HTN, MCA, PEPEW or NEB on its own | yes | yes | yes |
-| TRAI on its own | yes | yes | yes |
-| QTC on its own (experimental) | yes | yes | yes |
-| z0 on its own | yes | yes | yes |
-| NOID on its own (experimental) | - | yes | yes |
-| HTN + MCA on the same cards at the same time (experimental) | - | yes | yes |
-| PEPEW + MCA on the same cards at the same time (experimental) | - | yes | yes |
-| NEB + MCA on the same cards at the same time (experimental) | - | yes | yes |
-| TRAI + z0 or TRAI + QTC on the same cards at the same time (experimental) | yes | yes | yes |
-| QBQ on its own (new) | yes | yes | yes |
-| QBQ + z0 or QBQ + QTC on the same cards at the same time (new) | yes | yes | yes |
-
-**One command for every coin and pair** (new in 0.9.5): `fkfc -a COIN -o POOL -u ADDRESS.WORKER`, or for two coins
-`fkfc -a COIN+COIN -o POOL -u ADDRESS.WORKER -o2 POOL2 -u2 ADDRESS2.WORKER`. `fkfc -h` lists everything. Every pool
-now sees the miner as **FKFC-Miner**.
-
-* Backup pools with automatic fail-over: give more than one pool, best first.
-* Every share is checked on the CPU before it is sent.
-* MCA adjusts on its own when a card is short of video memory, also when another miner on the same card
-  holds memory. NEB leaves room for MCA in the two-coin mode.
-* Supported cards: Radeon RX 6000 (RDNA 2), Radeon VII / PRO VII / MI50 (Vega 20) and AMD BC-250 boards.
-
-Downloads are on the [Releases](../../releases) page:
+From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.5.tar.gz` | HiveOS |
+| `fkfc-dual-0.9.5.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
 | `fkfc-miner-0.9.5-linux-x64.tar.gz` | Linux |
 | `fkfc-miner-0.9.5-windows-x64.zip` | Windows 10 / 11 |
 
----
+## Commands
+
+One program, `fkfc`, mines every coin and pair. Windows: open Command Prompt in the miner folder and type `fkfc.exe`.
+Linux: `./fkfc`. Replace the CAPITALS with your own (wallets and pools: see [Pools and wallets](#pools-and-wallets)).
+On Windows you can also edit and double-click the `start-....bat` file for your coin.
+
+**One coin**
+
+| coin | command |
+|---|---|
+| HTN | `fkfc -a htn -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER` |
+| MCA | `fkfc -a mca -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER` |
+| PEPEW | `fkfc -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW` |
+| NEB | `fkfc -a neb -o NEB_POOL:PORT -u NEB_ADDRESS.WORKER` |
+| TRAI | `fkfc -a trai -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER` |
+| z0 | `fkfc -a z0 -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER` |
+| QBQ | `fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER` |
+| QTC (experimental) | `fkfc -a qtc -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER` |
+| NOID (experimental, Linux) | `fkfc -a noid -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER` |
+
+**Two coins on the same cards** (`-o`/`-u` first coin, `-o2`/`-u2` second coin)
+
+| pair | command |
+|---|---|
+| z0 + QBQ | `fkfc -a z0+qbq -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
+| QTC + QBQ | `fkfc -a qtc+qbq -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
+| z0 + TRAI | `fkfc -a z0+trai -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50` |
+| QTC + TRAI | `fkfc -a qtc+trai -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50` |
+| QTC + MCA | `fkfc -a qtc+mca -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
+| HTN + MCA (Linux) | `fkfc -a htn+mca -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
+| PEPEW + MCA (Linux) | `fkfc -a pepew+mca -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
+| NEB + MCA (Linux) | `fkfc -a neb+mca -o NEB_POOL:PORT -u NEB_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
+
+**Options**
+
+| option | what it does |
+|---|---|
+| `-share N` | z0 + TRAI and QTC + TRAI: the part of each card Tenrai keeps, 10-100 (default 50). Lower = more z0/QTC and less power. |
+| `-eco` | z0 + QBQ and QTC + QBQ: a lighter QBQ share, more z0/QTC, cooler memory. |
+| backup pools | give a list, best first: `-o POOL1:PORT,POOL2:PORT` |
+| `-h` | lists every coin, pair and option |
+
+## HiveOS
+
+All coins use one custom miner. **Flight sheets** -> **Create new** -> Coin and Wallet: yours, Pool: Configure in
+miner, Miner: **Custom** -> **Setup Miner Config**:
+
+```
+Miner name:                  fkfc-dual
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-dual-0.9.5.tar.gz
+Hash algorithm:              any
+Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
+Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
+Pass:                        x                               (PEPEW: c=PEPEW)
+Extra config arguments:      see the table
+```
+
+| coin or pair | Extra config arguments |
+|---|---|
+| HTN, MCA, PEPEW, NEB, TRAI, QBQ | nothing: the wallet picks the coin |
+| z0 | nothing; Pool URL is `https://pool.z0.network`, wallet is your **long** z0 address |
+| QTC / NOID | `COIN=qtc` / `COIN=noid` |
+| z0 + QBQ | `COIN=z0+qbq` `QBQ_POOL=QBQ_POOL:PORT` `QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%` (optional `QBQ_ARGS=-eco`) |
+| QTC + QBQ | `COIN=qtc+qbq` `QBQ_POOL=...` `QBQ_USER=...` |
+| z0 + TRAI | `COIN=z0+trai` `TRAI_POOL=TRAI_POOL:PORT` `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%` (optional `TRAI_SHARE=40`) |
+| QTC + TRAI | `COIN=qtc+trai` `TRAI_POOL=...` `TRAI_USER=...` |
+| HTN + MCA / PEPEW + MCA / NEB + MCA | `COIN=htn+mca` (or `pepew+mca`, `neb+mca`) `MCA_POOL=MCA_POOL:PORT` `MCA_USER=MCA_ADDRESS.%WORKER_NAME%` |
+| QTC + MCA | `COIN=qtc+mca` `MCA_POOL=...` `MCA_USER=...` |
+
+Put each setting on its own line. More HiveOS notes (overclocks, NEB memory, logs): [HiveOS details](#hiveos-details).
+
+## Pools and wallets
+
+### HTN (Hoosat)
+
+* **Wallet:** [Hoosat Mobile](https://github.com/HoosatNetwork/hoosat_mobile) for Android and iOS, or `htnwallet`,
+  which comes with the node in [HTND releases](https://github.com/HoosatNetwork/HTND/releases) (Windows, Linux).
+  Your address starts with `hoosat:`.
+* **Pools:** the current list, with fees and hashrate, is on
+  [MiningPoolStats](https://miningpoolstats.stream/hoosat).
+* **Solo, with your own node:** run [HTND](https://github.com/HoosatNetwork/HTND/releases) and the
+  [htn-stratum-bridge](https://github.com/HoosatNetwork/htn-stratum-bridge) next to it, then use the bridge's
+  address as `HTN_POOL:PORT` (for example `192.168.1.50:5555`). No pool fee; each block you find is yours.
+* **More:** [Hoosat on GitHub](https://github.com/HoosatNetwork), [Telegram](https://t.me/HoosatNetwork),
+  [Reddit](https://www.reddit.com/r/HoosatNetwork).
+
+### MCA (Mercatura)
+
+* **Wallet:** your address starts with `mca1`.
+* **Pool:** for example Suprnova, `mca.suprnova.cc:8494` (GPU port).
+* **Solo, with your own node: [mercabridge](https://github.com/hempy420/mercabridge)**, our stratum bridge for
+  Mercatura. Run it next to your Mercatura node and use its address as `MCA_POOL:PORT`: no pool, and every block
+  your rigs find pays to your own address. mercabridge has a 0.5% developer fee, on by default; one setting turns it
+  off (see its README).
+
+### PEPEW (PEPEPOW)
+
+* **Wallet:** your address starts with `P`.
+* **Pool:** a PEPEPOW Hoohash pool, for example zpool: `hoohash-pepew.eu.mine.zpool.ca:8335` with password `c=PEPEW`.
+
+### NEB (Neural Engine Byte)
+
+* **Wallet:** `neb-wallet` from the [NEB repository](https://github.com/SilasEigen/neb). Create one with
+  `neb-wallet --wallet wallet.txt new`: it asks for a password and prints your address, which starts with `neb1`.
+  Keep a copy of `wallet.txt` and of the password.
+* **Pool: [LuckyPool](https://neb.luckypool.io)**, port `3370`, 1% fee, payout from 1 NEB. Pick the server nearest
+  to you as `NEB_POOL:PORT`:
+
+  | region | NEB_POOL:PORT |
+  |---|---|
+  | Australia | `au.lproute.com:3370` |
+  | Asia | `sg.lproute.com:3370`, `hk.lproute.com:3370`, `jp.lproute.com:3370`, `id.lproute.com:3370`, `in.lproute.com:3370` |
+  | Europe | `eu.lproute.com:3370`, `pl.lproute.com:3370`, `tr.lproute.com:3370`, `ru.lproute.com:3370` |
+  | North America | `us-east.lproute.com:3370`, `us-central.lproute.com:3370`, `us-west.lproute.com:3370`, `us-ord.lproute.com:3370`, `ca.lproute.com:3370` |
+  | South America | `br.lproute.com:3370` |
+
+  Your earnings: `https://neb.luckypool.io/miner-stats/NEB_ADDRESS`.
+* **Sky search (optional, off unless you turn it on):** the NEB project's volunteer science job. Miners search NASA
+  TESS images for planet transits and for faint moving objects, and the project's server checks each batch with two
+  miners. It runs on processor threads beside mining, at a lower priority, and does not change your mining or your
+  pool payouts. Add to the `nebminer` command line (HiveOS: one `NEB_ARGS=...` line in Extra config):
+
+  ```
+  --sky http://sky.neuralenginebyte.org --sky-address NEB_ADDRESS --sky-threads 2 --sky-light --sky-moving
+  ```
+
+  `--sky-threads` is the number of processor threads it may use (1 if not given). `--sky-light` leaves out the
+  batches of full images, which download hundreds of MB each; `--sky-moving` adds the search for moving objects.
+  The status line then shows `sky search: N light curves in M batches, ...`.
+* **More:** [neuralenginebyte.org](https://neuralenginebyte.org).
+
+### QTC (Quantus) - experimental
+
+* **Wallet:** your Quantus wallet address.
+* **Pool:** for example Suprnova, `quantus.suprnova.cc:7071` (low difficulty; `7072` farm, `7073` large farm), with
+  `QTC_ADDRESS.WORKER` as the user and `x` as the password.
+
+### TRAI (Tenrai)
+
+* **Wallet:** your address starts with `trai1`.
+* **Pool:** for example Suprnova, `trai.suprnova.cc:8684` (GPU port, plain `stratum+tcp`), with `TRAI_ADDRESS.WORKER`
+  as the user (worker names: up to 24 letters, digits, `-` or `_`). Or a Tenrai stratum bridge next to your own node.
+
+### z0 (QPoW)
+
+* **Wallet:** use your **long** z0 address (about 2,870 characters). It works on every z0 pool. pool.z0.network does
+  not accept the short `z01...` address (59 characters) and refuses the login; miners.science takes either.
+* **Pool:** give the pool's **website**, not a stratum port: `https://pool.z0.network`, `https://miners.science/z0`
+  or `https://miners.science/z0/solo`. The miner connects to the pool through it.
+
+### QBQ (QUBIQOIN)
+
+* **Wallet:** your address starts with `qbq1`.
+* **Pool:** a QUBIQOIN pool or a QUBIQOIN stratum bridge next to your own node (`host:port`), with
+  `QBQ_ADDRESS.WORKER` as the user.
+* Each card needs a little over 2 GB of video memory for the QBQ dataset; it is built in a few seconds at the start.
+
+### NOID (ParanO(1)d) - experimental
+
+* **Wallet:** your address starts with `o1`.
+* **Pool:** a TLS pool, for example InnovLab: `stratum+ssl://eu.innovlab.cc:19601`.
+* Linux and HiveOS only for now (not in the Windows download yet).
+
+## HiveOS details
+
+Backup pools: put more than one pool in the Pool URL box, best first (commas, or one per line).
+
+**Two coins at the same time (experimental).** Use the HTN or PEPEW flight sheet and add to Extra config arguments:
+
+```
+COIN=htn+mca                       (or COIN=pepew+mca)
+MCA_POOL=MCA_POOL:PORT
+MCA_USER=MCA_ADDRESS.%WORKER_NAME%
+FOCUS=mca                          (optional: MCA first)
+```
+
+HiveOS then shows two rows, **hoohash** and **mercahash**. NEB + MCA is set up differently: see NEB below. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
+1600 MHz and 725-775 mV; if a card stops or faults, give it a little more core voltage.
+
+**Quantus (experimental).** Your Quantus address in the wallet template, your Quantus pool in Pool URL (for example
+`stratum+tcp://quantus.suprnova.cc:7071`), and `COIN=qtc` in Extra config arguments. Optional: `QTC_ARGS=...` for
+extra `qtcminer` options.
+
+**Tenrai (TRAI).** Your Tenrai address (`trai1...`) in the wallet template and your Tenrai pool in Pool URL (for example
+`stratum+tcp://trai.suprnova.cc:8684`). Optional: `TRAI_ARGS=...` for extra `tenqminer` options, for example
+`TRAI_ARGS=-d 0,2` (only cards 0 and 2) or `TRAI_ARGS=-tag MyRig`. HiveOS shows **tenq**. Tenrai reads memory hard:
+cards draw more power than on HTN, so check your power supply has headroom.
+
+**z0.** Your **long** z0 address in the wallet template (`Z0_LONG_ADDRESS.%WORKER_NAME%`; not the short `z01...`
+address) and the pool website in Pool URL (`https://pool.z0.network`, `https://miners.science/z0` or
+`https://miners.science/z0/solo`). HiveOS shows **qpow**.
+
+**Tenrai + z0 or Tenrai + Quantus (experimental).** Use the z0 (or Quantus) flight sheet above and add to Extra config
+arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%`.
+
+`TRAI_SHARE=<percent>` (optional, in Extra config) splits each card between Tenrai and the other coin:
+
+- Applies only to `COIN=z0+trai` and `COIN=qtc+trai` (and the Windows `start-z0-trai.bat` / `start-qtc-trai.bat`).
+  It does nothing when one coin is mined on its own, and not in the Mercatura pairs.
+- It is the part of every card Tenrai keeps; z0 or Quantus gets the rest. Values 10 to 100, default **50** (used when
+  the line is left out or the value is outside 10-100).
+- Lower = more z0/Quantus, less Tenrai, less power. Higher = more Tenrai, less z0/Quantus, more power. At 100 the other
+  coin only gets what Tenrai leaves idle.
+- A higher share keeps the cards' memory busier, so the rig draws more power: on our 10-card rig 50 drew about 6% more
+  than 40 and earned about 8% more after power (December 2026 prices). If PSUs, wiring or cooling are the limit, use a
+  lower number. The best split follows the two coins' prices: change it in steps of 10 and compare income after power.
+
+**QUBIQOIN (QBQ).** Your QUBIQOIN address in the wallet template (`QBQ_ADDRESS.%WORKER_NAME%`) and your QUBIQOIN pool
+or bridge in Pool URL (`stratum+tcp://QBQ_POOL:PORT`). HiveOS shows **kryptohash**.
+
+**QUBIQOIN + z0 or QUBIQOIN + Quantus.** Use the z0 (or Quantus) flight sheet above and add to Extra config arguments:
+
+```
+COIN=z0+qbq                        (or COIN=qtc+qbq)
+QBQ_POOL=QBQ_POOL:PORT
+QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%
+QBQ_ARGS=-eco                      (optional: a lighter QBQ share, more z0/Quantus, cooler memory)
+```
+
+QUBIQOIN sets up the cards first (about 10 seconds), then z0 or Quantus starts. HiveOS shows two rows.
+
+**NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
+`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
+
+**NEB.** Set it up like any other coin: your NEB pool in Pool URL and `NEB_ADDRESS.%WORKER_NAME%` as the wallet
+template. Or leave Pool URL and the wallet empty and put these lines in Extra config arguments:
+
+```
+NEB_POOL=NEB_POOL:PORT
+NEB_USER=NEB_ADDRESS.%WORKER_NAME%
+```
+
+**NEB + MCA at the same time (experimental).** Add these lines to the NEB flight sheet:
+
+```
+COIN=neb+mca
+MCA_POOL=MCA_POOL:PORT
+MCA_USER=MCA_ADDRESS.%WORKER_NAME%
+```
+
+MCA starts first; NEB follows when MCA is running and uses the video memory that is left. HiveOS shows **nebhash**
+and **mercahash**.
+
+**NEB memory (optional).** NEB uses spare video memory to mine faster. To limit it, add `NEB_ARGS=--nebmem MB`, where
+MB is the most video memory NEB may use for this, in megabytes (1000 MB is about 1 GB):
+
+| setting | effect |
+|---|---|
+| not set (normal) | the miner decides: spare memory, less when another miner on the card needs it |
+| `NEB_ARGS=--nebmem 2000` | at most 2,000 MB (about 2 GB) |
+| `NEB_ARGS=--nebmem 1000` | at most 1,000 MB (about 1 GB), for a card that runs short of memory |
+| `NEB_ARGS=--nebmem 0` | no speed-up: slower, least memory |
+
+More memory is usually faster.
+
+**Overclocks.** HTN and PEPEW: the usual Hoohash undervolt. MCA (also in the two-coin modes): leave the memory clock at
+its default (Mem clock `1000` or empty); an HTN profile with Mem clock `1` makes MCA about 8 times slower.
+
+**Logs:** `/var/log/miner/fkfc-dual/fkfc-dual.log`, and `/var/log/miner/fkfc-dual/fkfc-dual-mca.log` for MCA in the
+two-coin modes.
+
+## Windows details
+
+1. Download `fkfc-miner-0.9.5-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
+
+| coin | start file |
+|---|---|
+| HTN | `start-htn.bat` |
+| MCA | `start-merca.bat` |
+| PEPEW | `start-pepew.bat` |
+| TRAI | `start-trai.bat` |
+| QTC (experimental) | `start-qtc.bat` |
+| z0 (long address) | `start-z0.bat` |
+| TRAI + z0 / TRAI + QTC (experimental) | `start-z0-trai.bat` / `start-qtc-trai.bat` |
+| QBQ | `start-qbq.bat` |
+| QBQ + z0 | `start-z0-qbq.bat` |
+
+Or from **Command Prompt**, in the miner folder, with one command for any coin or pair (`fkfc.exe -h` lists them):
+
+```
+fkfc.exe -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
+fkfc.exe -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
+fkfc.exe -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50
+```
+
+The single-coin programs still work as before:
+
+```
+fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
+fkfcminer.exe -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
+mercaminer.exe -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
+nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
+qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
+tenqminer.exe -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
+```
+
+Windows Defender may flag `tenqminer.exe` as a threat (a false positive on a new, unsigned program). If it does, allow it
+in Windows Security (Protection history -> Allow on device) or add an exclusion for the file.
+
+## Linux details
+
+Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
+
+```
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-miner-0.9.5-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.5-linux-x64.tar.gz
+cd fkfc-miner-linux
+./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
+./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
+./fkfc -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER
+./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
+./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
+./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
+./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
+./qtcminer -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
+./noidminer-amd -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER
+./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
+```
+
+BC-250 boards (Mesa rusticl): set `RUSTICL_ENABLE=radeonsi` for the miner, for example
+`RUSTICL_ENABLE=radeonsi ./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER`.
+
+NEB on Windows and Linux takes the same optional `--nebmem MB` setting as on HiveOS (see the NEB memory table above),
+for example `--nebmem 1000` at the end of the `nebminer` line.
 
 ## Performance
 
@@ -164,316 +463,6 @@ most of each (3.5 MH/s + 2.4 kH/s).
 A board with fewer compute units or a lower clock is slower in proportion. MCA uses about 9.4 GiB of memory on a 16 GB
 board.
 </details>
-
----
-
-## Before you start
-
-In the commands below, replace the parts in CAPITALS with your own:
-
-| replace | with | example |
-|---|---|---|
-| `HTN_ADDRESS` | your Hoosat wallet address | `hoosat:qr...` |
-| `HTN_POOL:PORT` | your HTN pool or Stratum bridge | `192.168.1.50:5555` |
-| `MCA_ADDRESS` | your Mercatura wallet address | `mca1...` |
-| `MCA_POOL:PORT` | your MCA pool or solo bridge | `mca.suprnova.cc:8494` |
-| `PEPEW_ADDRESS` | your PEPEPOW wallet address | `P...` |
-| `PEPEW_POOL:PORT` | your PEPEPOW Hoohash pool | `hoohash-pepew.eu.mine.zpool.ca:8335` |
-| `NEB_ADDRESS` | your NEB wallet address | `neb1...` |
-| `NEB_POOL:PORT` | your NEB pool | `au.lproute.com:3370` |
-| `QTC_ADDRESS` | your Quantus wallet address | |
-| `QTC_POOL:PORT` | your Quantus pool | `quantus.suprnova.cc:7071` |
-| `NOID_ADDRESS` | your NOID wallet address | `o1...` |
-| `TRAI_ADDRESS` | your Tenrai wallet address | `trai1...` |
-| `TRAI_POOL:PORT` | your Tenrai pool or stratum bridge | `trai.suprnova.cc:8684` |
-| `QBQ_ADDRESS` | your QUBIQOIN wallet address | `qbq1...` |
-| `QBQ_POOL:PORT` | your QUBIQOIN pool or stratum bridge | `192.168.1.50:4444` |
-| `Z0_LONG_ADDRESS` | your **long** z0 wallet address (about 2,870 characters, starts `z01`) | |
-| `Z0_POOL_WEBSITE` | your z0 pool's website | `https://pool.z0.network` |
-| `WORKER` | a name for this computer | `rig1` |
-
-Backup pools: wherever a pool goes, you can give a list, best first (`HTN_POOL:PORT,BACKUP_POOL:PORT`).
-
-## Pools and wallets
-
-### HTN (Hoosat)
-
-* **Wallet:** [Hoosat Mobile](https://github.com/HoosatNetwork/hoosat_mobile) for Android and iOS, or `htnwallet`,
-  which comes with the node in [HTND releases](https://github.com/HoosatNetwork/HTND/releases) (Windows, Linux).
-  Your address starts with `hoosat:`.
-* **Pools:** the current list, with fees and hashrate, is on
-  [MiningPoolStats](https://miningpoolstats.stream/hoosat).
-* **Solo, with your own node:** run [HTND](https://github.com/HoosatNetwork/HTND/releases) and the
-  [htn-stratum-bridge](https://github.com/HoosatNetwork/htn-stratum-bridge) next to it, then use the bridge's
-  address as `HTN_POOL:PORT` (for example `192.168.1.50:5555`). No pool fee; each block you find is yours.
-* **More:** [Hoosat on GitHub](https://github.com/HoosatNetwork), [Telegram](https://t.me/HoosatNetwork),
-  [Reddit](https://www.reddit.com/r/HoosatNetwork).
-
-### MCA (Mercatura)
-
-* **Wallet:** your address starts with `mca1`.
-* **Pool:** for example Suprnova, `mca.suprnova.cc:8494` (GPU port).
-* **Solo, with your own node: [mercabridge](https://github.com/hempy420/mercabridge)**, our stratum bridge for
-  Mercatura. Run it next to your Mercatura node and use its address as `MCA_POOL:PORT`: no pool, and every block
-  your rigs find pays to your own address. mercabridge has a 0.5% developer fee, on by default; one setting turns it
-  off (see its README).
-
-### PEPEW (PEPEPOW)
-
-* **Wallet:** your address starts with `P`.
-* **Pool:** a PEPEPOW Hoohash pool, for example zpool: `hoohash-pepew.eu.mine.zpool.ca:8335` with password `c=PEPEW`.
-
-### NEB (Neural Engine Byte)
-
-* **Wallet:** `neb-wallet` from the [NEB repository](https://github.com/SilasEigen/neb). Create one with
-  `neb-wallet --wallet wallet.txt new`: it asks for a password and prints your address, which starts with `neb1`.
-  Keep a copy of `wallet.txt` and of the password.
-* **Pool: [LuckyPool](https://neb.luckypool.io)**, port `3370`, 1% fee, payout from 1 NEB. Pick the server nearest
-  to you as `NEB_POOL:PORT`:
-
-  | region | NEB_POOL:PORT |
-  |---|---|
-  | Australia | `au.lproute.com:3370` |
-  | Asia | `sg.lproute.com:3370`, `hk.lproute.com:3370`, `jp.lproute.com:3370`, `id.lproute.com:3370`, `in.lproute.com:3370` |
-  | Europe | `eu.lproute.com:3370`, `pl.lproute.com:3370`, `tr.lproute.com:3370`, `ru.lproute.com:3370` |
-  | North America | `us-east.lproute.com:3370`, `us-central.lproute.com:3370`, `us-west.lproute.com:3370`, `us-ord.lproute.com:3370`, `ca.lproute.com:3370` |
-  | South America | `br.lproute.com:3370` |
-
-  Your earnings: `https://neb.luckypool.io/miner-stats/NEB_ADDRESS`.
-* **Sky search (optional, off unless you turn it on):** the NEB project's volunteer science job. Miners search NASA
-  TESS images for planet transits and for faint moving objects, and the project's server checks each batch with two
-  miners. It runs on processor threads beside mining, at a lower priority, and does not change your mining or your
-  pool payouts. Add to the `nebminer` command line (HiveOS: one `NEB_ARGS=...` line in Extra config):
-
-  ```
-  --sky http://sky.neuralenginebyte.org --sky-address NEB_ADDRESS --sky-threads 2 --sky-light --sky-moving
-  ```
-
-  `--sky-threads` is the number of processor threads it may use (1 if not given). `--sky-light` leaves out the
-  batches of full images, which download hundreds of MB each; `--sky-moving` adds the search for moving objects.
-  The status line then shows `sky search: N light curves in M batches, ...`.
-* **More:** [neuralenginebyte.org](https://neuralenginebyte.org).
-
-### QTC (Quantus) - experimental
-
-* **Wallet:** your Quantus wallet address.
-* **Pool:** for example Suprnova, `quantus.suprnova.cc:7071` (low difficulty; `7072` farm, `7073` large farm), with
-  `QTC_ADDRESS.WORKER` as the user and `x` as the password.
-
-### TRAI (Tenrai)
-
-* **Wallet:** your address starts with `trai1`.
-* **Pool:** for example Suprnova, `trai.suprnova.cc:8684` (GPU port, plain `stratum+tcp`), with `TRAI_ADDRESS.WORKER`
-  as the user (worker names: up to 24 letters, digits, `-` or `_`). Or a Tenrai stratum bridge next to your own node.
-
-### z0 (QPoW)
-
-* **Wallet:** use your **long** z0 address (about 2,870 characters). It works on every z0 pool. pool.z0.network does
-  not accept the short `z01...` address (59 characters) and refuses the login; miners.science takes either.
-* **Pool:** give the pool's **website**, not a stratum port: `https://pool.z0.network`, `https://miners.science/z0`
-  or `https://miners.science/z0/solo`. The miner connects to the pool through it.
-
-### QBQ (QUBIQOIN)
-
-* **Wallet:** your address starts with `qbq1`.
-* **Pool:** a QUBIQOIN pool or a QUBIQOIN stratum bridge next to your own node (`host:port`), with
-  `QBQ_ADDRESS.WORKER` as the user.
-* Each card needs a little over 2 GB of video memory for the QBQ dataset; it is built in a few seconds at the start.
-
-### NOID (ParanO(1)d) - experimental
-
-* **Wallet:** your address starts with `o1`.
-* **Pool:** a TLS pool, for example InnovLab: `stratum+ssl://eu.innovlab.cc:19601`.
-* Linux and HiveOS only for now (not in the Windows download yet).
-
----
-
-## HiveOS
-
-All coins use the same custom miner, `fkfc-dual`. The wallet in the flight sheet decides the coin (`hoosat:` HTN,
-`mca1` MCA, `neb1` NEB, `P` PEPEW), or set it with `COIN=` in Extra config arguments (`COIN=qtc` for Quantus,
-`COIN=noid` for NOID, `COIN=trai` for Tenrai, `COIN=qbq` for QUBIQOIN; a `trai1` or `qbq1` wallet picks its coin by itself).
-
-1. **Flight sheets** → **Create new**.
-2. **Coin:** your coin. **Wallet:** your wallet. **Pool:** Configure in miner. **Miner:** Custom → **Setup Miner Config**.
-3. Fill in the custom configuration:
-
-```
-Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-dual-0.9.5.tar.gz
-Hash algorithm:              any (HiveOS shows hoohash, mercahash or nebhash)
-Wallet and worker template:  ADDRESS.%WORKER_NAME%
-Pool URL:                    stratum+tcp://POOL:PORT
-Pass:                        x (PEPEW on zpool: c=PEPEW)
-Extra config arguments:      (empty, or the lines below)
-```
-
-4. **Apply Changes**, **Create flight sheet**, and apply it to your rig.
-
-Backup pools: put more than one pool in the Pool URL box, best first (commas, or one per line).
-
-**Two coins at the same time (experimental).** Use the HTN or PEPEW flight sheet and add to Extra config arguments:
-
-```
-COIN=htn+mca                       (or COIN=pepew+mca)
-MCA_POOL=MCA_POOL:PORT
-MCA_USER=MCA_ADDRESS.%WORKER_NAME%
-FOCUS=mca                          (optional: MCA first)
-```
-
-HiveOS then shows two rows, **hoohash** and **mercahash**. NEB + MCA is set up differently: see NEB below. Leave the memory clock at its default. Our RX 6800 XT / 6900 XT cards run both coins at
-1600 MHz and 725-775 mV; if a card stops or faults, give it a little more core voltage.
-
-**Quantus (experimental).** Your Quantus address in the wallet template, your Quantus pool in Pool URL (for example
-`stratum+tcp://quantus.suprnova.cc:7071`), and `COIN=qtc` in Extra config arguments. Optional: `QTC_ARGS=...` for
-extra `qtcminer` options.
-
-**Tenrai (TRAI).** Your Tenrai address (`trai1...`) in the wallet template and your Tenrai pool in Pool URL (for example
-`stratum+tcp://trai.suprnova.cc:8684`). Optional: `TRAI_ARGS=...` for extra `tenqminer` options, for example
-`TRAI_ARGS=-d 0,2` (only cards 0 and 2) or `TRAI_ARGS=-tag MyRig`. HiveOS shows **tenq**. Tenrai reads memory hard:
-cards draw more power than on HTN, so check your power supply has headroom.
-
-**z0.** Your **long** z0 address in the wallet template (`Z0_LONG_ADDRESS.%WORKER_NAME%`; not the short `z01...`
-address) and the pool website in Pool URL (`https://pool.z0.network`, `https://miners.science/z0` or
-`https://miners.science/z0/solo`). HiveOS shows **qpow**.
-
-**Tenrai + z0 or Tenrai + Quantus (experimental).** Use the z0 (or Quantus) flight sheet above and add to Extra config
-arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%`.
-
-`TRAI_SHARE=<percent>` (optional, in Extra config) splits each card between Tenrai and the other coin:
-
-- Applies only to `COIN=z0+trai` and `COIN=qtc+trai` (and the Windows `start-z0-trai.bat` / `start-qtc-trai.bat`).
-  It does nothing when one coin is mined on its own, and not in the Mercatura pairs.
-- It is the part of every card Tenrai keeps; z0 or Quantus gets the rest. Values 10 to 100, default **50** (used when
-  the line is left out or the value is outside 10-100).
-- Lower = more z0/Quantus, less Tenrai, less power. Higher = more Tenrai, less z0/Quantus, more power. At 100 the other
-  coin only gets what Tenrai leaves idle.
-- A higher share keeps the cards' memory busier, so the rig draws more power: on our 10-card rig 50 drew about 6% more
-  than 40 and earned about 8% more after power (December 2026 prices). If PSUs, wiring or cooling are the limit, use a
-  lower number. The best split follows the two coins' prices: change it in steps of 10 and compare income after power.
-
-**QUBIQOIN (QBQ).** Your QUBIQOIN address in the wallet template (`QBQ_ADDRESS.%WORKER_NAME%`) and your QUBIQOIN pool
-or bridge in Pool URL (`stratum+tcp://QBQ_POOL:PORT`). HiveOS shows **kryptohash**.
-
-**QUBIQOIN + z0 or QUBIQOIN + Quantus.** Use the z0 (or Quantus) flight sheet above and add to Extra config arguments:
-
-```
-COIN=z0+qbq                        (or COIN=qtc+qbq)
-QBQ_POOL=QBQ_POOL:PORT
-QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%
-QBQ_ARGS=-eco                      (optional: a lighter QBQ share, more z0/Quantus, cooler memory)
-```
-
-QUBIQOIN sets up the cards first (about 10 seconds), then z0 or Quantus starts. HiveOS shows two rows.
-
-**NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
-`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
-
-**NEB.** Set it up like any other coin: your NEB pool in Pool URL and `NEB_ADDRESS.%WORKER_NAME%` as the wallet
-template. Or leave Pool URL and the wallet empty and put these lines in Extra config arguments:
-
-```
-NEB_POOL=NEB_POOL:PORT
-NEB_USER=NEB_ADDRESS.%WORKER_NAME%
-```
-
-**NEB + MCA at the same time (experimental).** Add these lines to the NEB flight sheet:
-
-```
-COIN=neb+mca
-MCA_POOL=MCA_POOL:PORT
-MCA_USER=MCA_ADDRESS.%WORKER_NAME%
-```
-
-MCA starts first; NEB follows when MCA is running and uses the video memory that is left. HiveOS shows **nebhash**
-and **mercahash**.
-
-**NEB memory (optional).** NEB uses spare video memory to mine faster. To limit it, add `NEB_ARGS=--nebmem MB`, where
-MB is the most video memory NEB may use for this, in megabytes (1000 MB is about 1 GB):
-
-| setting | effect |
-|---|---|
-| not set (normal) | the miner decides: spare memory, less when another miner on the card needs it |
-| `NEB_ARGS=--nebmem 2000` | at most 2,000 MB (about 2 GB) |
-| `NEB_ARGS=--nebmem 1000` | at most 1,000 MB (about 1 GB), for a card that runs short of memory |
-| `NEB_ARGS=--nebmem 0` | no speed-up: slower, least memory |
-
-More memory is usually faster.
-
-**Overclocks.** HTN and PEPEW: the usual Hoohash undervolt. MCA (also in the two-coin modes): leave the memory clock at
-its default (Mem clock `1000` or empty); an HTN profile with Mem clock `1` makes MCA about 8 times slower.
-
-**Logs:** `/var/log/miner/fkfc-dual/fkfc-dual.log`, and `/var/log/miner/fkfc-dual/fkfc-dual-mca.log` for MCA in the
-two-coin modes.
-
----
-
-## Windows
-
-1. Download `fkfc-miner-0.9.5-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
-2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
-
-| coin | start file |
-|---|---|
-| HTN | `start-htn.bat` |
-| MCA | `start-merca.bat` |
-| PEPEW | `start-pepew.bat` |
-| TRAI | `start-trai.bat` |
-| QTC (experimental) | `start-qtc.bat` |
-| z0 (long address) | `start-z0.bat` |
-| TRAI + z0 / TRAI + QTC (experimental) | `start-z0-trai.bat` / `start-qtc-trai.bat` |
-| QBQ | `start-qbq.bat` |
-| QBQ + z0 | `start-z0-qbq.bat` |
-
-Or from **Command Prompt**, in the miner folder, with one command for any coin or pair (`fkfc.exe -h` lists them):
-
-```
-fkfc.exe -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
-fkfc.exe -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
-fkfc.exe -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50
-```
-
-The single-coin programs still work as before:
-
-```
-fkfcminer.exe -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
-fkfcminer.exe -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
-mercaminer.exe -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
-nebminer.exe --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
-qtcminer.exe -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
-tenqminer.exe -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
-```
-
-Windows Defender may flag `tenqminer.exe` as a threat (a false positive on a new, unsigned program). If it does, allow it
-in Windows Security (Protection history -> Allow on device) or add an exclusion for the file.
-
-## Linux
-
-Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
-
-```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-miner-0.9.5-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.5-linux-x64.tar.gz
-cd fkfc-miner-linux
-./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
-./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
-./fkfc -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER
-./fkfcminer -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER
-./fkfcminer -a pepew -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW
-./mercaminer -o MCA_POOL:PORT -u MCA_ADDRESS.WORKER
-./nebminer --dataset neb-datasets.bin --pool NEB_POOL:PORT --user NEB_ADDRESS.WORKER
-./qtcminer -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER
-./noidminer-amd -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER
-./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER
-```
-
-BC-250 boards (Mesa rusticl): set `RUSTICL_ENABLE=radeonsi` for the miner, for example
-`RUSTICL_ENABLE=radeonsi ./tenqminer -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER`.
-
-NEB on Windows and Linux takes the same optional `--nebmem MB` setting as on HiveOS (see the NEB memory table above),
-for example `--nebmem 1000` at the end of the `nebminer` line.
-
----
 
 ## Dev fee
 
