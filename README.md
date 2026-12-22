@@ -1,10 +1,10 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-22 NZDT (v0.9.5)
+**Last updated:** 2026-12-22 NZDT (v0.9.6)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
-**PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ** (new in 0.9.5), and, experimental, **QTC** and **NOID**. Two coins can
+**PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
 run on the same cards at the same time.
 
 ## Download
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.5.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.5-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.5-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.6.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.6-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.6-windows-x64.zip` | Windows 10 / 11 |
 
 ## Commands
 
@@ -66,7 +66,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-dual-0.9.5.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.6/fkfc-dual-0.9.6.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -282,7 +282,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.5-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.6-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -324,8 +324,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.5/fkfc-miner-0.9.5-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.5-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.6/fkfc-miner-0.9.6-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.6-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -369,6 +369,29 @@ one hour.
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
+**0.9.6:** z0 and Quantus faster on Radeon RX 6000 cards, and one failed card no longer stops the others (z0, Quantus,
+QBQ, HTN, Mercatura; Tenrai already worked this way). Our rigs, HiveOS, core 1600 MHz, memory 1000 MHz:
+
+| Cards | Mining | 0.9.5 | 0.9.6 | z0 |
+|---|---|---|---|---|
+| 6 x RX 6900 XT | z0 | 1,259 MH/s | 1,306 MH/s | **+3.8%** |
+| 8 x RX 6700 XT | z0 | 820 MH/s | 851 MH/s | **+3.8%** |
+| 6 x RX 6900 XT | z0 + QBQ | 1,024 MH/s z0 + 345 MH/s QBQ | 1,065 MH/s z0 + 345 MH/s QBQ | **+4%** |
+| 6 x RX 6900 XT | z0 + QBQ, `-eco` | 1,051 MH/s z0 + 317 MH/s QBQ | 1,138 MH/s z0 + 318 MH/s QBQ | **+8%** |
+| 6 x RX 6900 XT | z0 + Tenrai, share 40 | 809 MH/s z0 + 15.6 MH/s Tenrai | 818 MH/s z0 + 16.0 MH/s Tenrai | **+1%** (Tenrai +2.5%) |
+
+**Compared with Suprminer 1.9.111 (one RX 6900 XT each)**
+
+| Coin | FKFC 0.9.6 | Suprminer 1.9.111 | FKFC |
+|---|---|---|---|
+| Quantus | **218.3 MH/s** | 101.1 MH/s | **2.16x** |
+| Mercatura (MCA) | **7.45 kH/s** | 4.04 kH/s | **+84%** |
+| Tenrai (TRAI) | **3.57 MH/s** | 3.36 MH/s | **+6%** |
+
+Both miners ran at the same time on the same rig, then swapped cards: HiveOS, core 1600 MHz, memory 1000 MHz, default
+settings, Suprminer's standard AMD (OpenCL) package, about 3.5 minutes per run, 2026-12-22. Speeds are those each miner
+displays, before fees (FKFC 1%; Suprminer advertises 0%).
+
 **0.9.5:** new coin QUBIQOIN (QBQ), on its own or together with z0 or Quantus on the same cards. One command (`fkfc`)
 for every coin and pair. Other coins unchanged.
 
@@ -376,11 +399,11 @@ for every coin and pair. Other coins unchanged.
 
 | card | QBQ on its own | QBQ + z0 on the same cards |
 |---|---|---|
-| 6 x RX 6900 XT (HiveOS, core 1600 MHz, memory 1000 MHz) | 346 MH/s | 345 MH/s QBQ + 1,023 MH/s z0 |
-| 6 x RX 6900 XT, with `-eco` | | 317 MH/s QBQ + 1,051 MH/s z0 |
+| 6 x RX 6900 XT (HiveOS, core 1600 MHz, memory 1000 MHz) | 346 MH/s | 345 MH/s QBQ + 1,065 MH/s z0 |
+| 6 x RX 6900 XT, with `-eco` | | 318 MH/s QBQ + 1,138 MH/s z0 |
 | RX 6700 XT, stock (Windows) | 45.8 MH/s, ~171 W | |
 
-The same six cards mine 1,267 MH/s z0 on their own: together they keep almost all of QBQ and about 80% of z0. QBQ
+The same six cards mine 1,306 MH/s z0 on their own: together they keep almost all of QBQ and about 80% of z0. QBQ
 speed follows the memory clock; `-eco` gives up a little QBQ for more z0 and is easier on memory temperatures.
 
 **0.9.3:** z0 / Quantus much faster when mined together with Tenrai or Mercatura; 10 x RX 6800 XT / 6900 XT (HiveOS, core 1600 MHz) at `TRAI_SHARE=50`: 32.5 MH/s Tenrai + 979 MH/s z0 (0.9.2: 33.0 + 555). Single-coin speeds unchanged.
