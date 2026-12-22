@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-22 NZDT (v0.9.6)
+**Last updated:** 2026-12-23 NZDT (v0.9.7)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.6.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.6-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.6-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.7.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.7-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.7-windows-x64.zip` | Windows 10 / 11 |
 
 ## Commands
 
@@ -49,13 +49,15 @@ On Windows you can also edit and double-click the `start-....bat` file for your 
 | HTN + MCA (Linux) | `fkfc -a htn+mca -o HTN_POOL:PORT -u HTN_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
 | PEPEW + MCA (Linux) | `fkfc -a pepew+mca -o PEPEW_POOL:PORT -u PEPEW_ADDRESS.WORKER -p c=PEPEW -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
 | NEB + MCA (Linux) | `fkfc -a neb+mca -o NEB_POOL:PORT -u NEB_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
+| NOID + QBQ (experimental, Linux) | `fkfc -a noid+qbq -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
+| NOID + TRAI (experimental, Linux) | `fkfc -a noid+trai -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER` |
 
 **Options**
 
 | option | what it does |
 |---|---|
-| `-share N` | z0 + TRAI and QTC + TRAI: the part of each card Tenrai keeps, 10-100 (default 50). Lower = more z0/QTC and less power. |
-| `-eco` | z0 + QBQ and QTC + QBQ: a lighter QBQ share, more z0/QTC, cooler memory. |
+| `-share N` | z0 + TRAI, QTC + TRAI and NOID + TRAI: the part of each card Tenrai keeps, 10-100 (default 50). Lower = more of the other coin; with z0/QTC also less power. |
+| `-eco` | z0 + QBQ, QTC + QBQ and NOID + QBQ: a lighter QBQ share, more of the other coin, cooler memory. |
 | backup pools | give a list, best first: `-o POOL1:PORT,POOL2:PORT` |
 | `-h` | lists every coin, pair and option |
 
@@ -66,7 +68,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.6/fkfc-dual-0.9.6.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.7/fkfc-dual-0.9.7.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -85,6 +87,8 @@ Extra config arguments:      see the table
 | QTC + TRAI | `COIN=qtc+trai` `TRAI_POOL=...` `TRAI_USER=...` |
 | HTN + MCA / PEPEW + MCA / NEB + MCA | `COIN=htn+mca` (or `pepew+mca`, `neb+mca`) `MCA_POOL=MCA_POOL:PORT` `MCA_USER=MCA_ADDRESS.%WORKER_NAME%` |
 | QTC + MCA | `COIN=qtc+mca` `MCA_POOL=...` `MCA_USER=...` |
+| NOID + QBQ | `COIN=noid+qbq` `QBQ_POOL=QBQ_POOL:PORT` `QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%` (optional `QBQ_ARGS=-eco`) |
+| NOID + TRAI | `COIN=noid+trai` `TRAI_POOL=TRAI_POOL:PORT` `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%` |
 
 Put each setting on its own line. More HiveOS notes (overclocks, NEB memory, logs): [HiveOS details](#hiveos-details).
 
@@ -216,7 +220,7 @@ arguments `COIN=z0+trai` (or `COIN=qtc+trai`), `TRAI_POOL=TRAI_POOL:PORT` and `T
 
 `TRAI_SHARE=<percent>` (optional, in Extra config) splits each card between Tenrai and the other coin:
 
-- Applies only to `COIN=z0+trai` and `COIN=qtc+trai` (and the Windows `start-z0-trai.bat` / `start-qtc-trai.bat`).
+- Applies only to `COIN=z0+trai`, `COIN=qtc+trai` and `COIN=noid+trai` (and the Windows `start-z0-trai.bat` / `start-qtc-trai.bat`).
   It does nothing when one coin is mined on its own, and not in the Mercatura pairs.
 - It is the part of every card Tenrai keeps; z0 or Quantus gets the rest. Values 10 to 100, default **50** (used when
   the line is left out or the value is outside 10-100).
@@ -241,7 +245,8 @@ QBQ_ARGS=-eco                      (optional: a lighter QBQ share, more z0/Quant
 QUBIQOIN sets up the cards first (about 10 seconds), then z0 or Quantus starts. HiveOS shows two rows.
 
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
-`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options.
+`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options. To mine QBQ or Tenrai
+on the same cards, use `COIN=noid+qbq` or `COIN=noid+trai` with the lines in the table above.
 
 **NEB.** Set it up like any other coin: your NEB pool in Pool URL and `NEB_ADDRESS.%WORKER_NAME%` as the wallet
 template. Or leave Pool URL and the wallet empty and put these lines in Extra config arguments:
@@ -282,7 +287,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.6-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -324,8 +329,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.6/fkfc-miner-0.9.6-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.6-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.7/fkfc-miner-0.9.7-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.7-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -368,6 +373,29 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.7:** Tenrai about 30% faster on the Radeon PRO VII, small gains for z0, Quantus, PEPEW and Tenrai on RX 6000 cards,
+and two new pairs: NOID + QBQ and NOID + Tenrai (Linux and HiveOS). Our rigs, HiveOS, core 1600 MHz, memory 1000 MHz
+(PRO VII: 1250 / 801):
+
+| Card | Mining | 0.9.6 | 0.9.7 | Gain |
+|---|---|---|---|---|
+| Radeon PRO VII | Tenrai | 2.36 MH/s | 3.08 MH/s | **+30%** |
+| RX 6700 XT | Tenrai | 2.49 MH/s | 2.54 MH/s | **+2%** |
+| RX 6900 XT | PEPEW | 56.97 MH/s | 58.04 MH/s | **+1.9%** |
+| RX 6700 XT | z0 / Quantus | 102 MH/s | 103.5 MH/s | **+1.5%** |
+| RX 6900 XT | z0 / Quantus | 209.6 MH/s | 211.5 MH/s | **+0.9%** |
+
+**New pairs, per card**
+
+| Card | Pair | Together | Each coin on its own | Combined |
+|---|---|---|---|---|
+| RX 6900 XT | NOID + QBQ | 6.21 MH/s NOID + 55.1 MH/s QBQ, ~153 W | 10.85 / 57.7 MH/s | **1.53x** |
+| RX 6900 XT | NOID + QBQ, `-eco` | 9.06 MH/s NOID + 28.5 MH/s QBQ, ~136 W | 10.85 / 57.7 MH/s | **1.33x** |
+| RX 6700 XT | NOID + QBQ | 2.74 MH/s NOID + 42.6 MH/s QBQ, ~106 W | 5.3 / 45.7 MH/s | **1.47x** |
+| RX 6900 XT | NOID + Tenrai, share 50 | 4.31 MH/s NOID + 2.91 MH/s Tenrai | 10.85 / 3.57 MH/s | **1.21x** |
+
+Combined = the share of each coin's own speed that you keep, added together (1.00x = one coin at full speed).
 
 **0.9.6:** z0 and Quantus faster on Radeon RX 6000 cards, and one failed card no longer stops the others (z0, Quantus,
 QBQ, HTN, Mercatura; Tenrai already worked this way). Our rigs, HiveOS, core 1600 MHz, memory 1000 MHz:
