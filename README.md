@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-23 NZDT (v0.9.7)
+**Last updated:** 2026-12-24 20:20 NZDT (v0.9.8)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.7.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.7-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.7-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.8.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.8-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.8-windows-x64.zip` | Windows 10 / 11 |
 
 ## Commands
 
@@ -68,7 +68,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.7/fkfc-dual-0.9.7.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.8/fkfc-dual-0.9.8.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -287,7 +287,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.7-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -329,8 +329,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.7/fkfc-miner-0.9.7-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.7-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.8/fkfc-miner-0.9.8-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.8-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -373,6 +373,54 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.8:** NOID about 30% faster on RX 6000 cards, NOID + QBQ up to 1.80x, and z0 faster on its own and in every pair,
+most of all beside Tenrai.
+
+**Faster**
+
+| Card | Mining | 0.9.7 | 0.9.8 | Gain |
+|---|---|---|---|---|
+| RX 6900 XT | NOID | 10.85 MH/s | 14.05 MH/s | **+30%** |
+| RX 6700 XT | NOID | 5.3 MH/s | 6.9 MH/s | **+30%** |
+| Radeon PRO VII | NOID | 6.2 MH/s | 6.67 MH/s | **+7%** |
+| Radeon PRO VII | z0 / Quantus | 177 MH/s | 187 MH/s | **+5.7%** |
+| RX 6900 XT | z0 / Quantus | 222.3 MH/s | 227.1 MH/s | **+2.2%** |
+| RX 6700 XT (Windows, stock) | z0 / Quantus | 178 MH/s | 181 MH/s | **+1.7%** |
+
+Per card, each coin mined on its own.
+
+**Pairs**
+
+| Cards | Pair | 0.9.7 | 0.9.8 | Gain |
+|---|---|---|---|---|
+| 6 x RX 6900 XT | z0 + Tenrai, share 50 | 659 MH/s z0 + 20.1 MH/s Tenrai | 715 MH/s z0 + 19.9 MH/s Tenrai | z0 **+8%** |
+| 8 x RX 6700 XT + PRO VII | z0 + Tenrai, share 50 | 447 MH/s z0 + 17.2 MH/s Tenrai | 510 MH/s z0 + 16.3 MH/s Tenrai | z0 **+14%** (Tenrai -5%) |
+| 6 x RX 6900 XT | z0 + QBQ | 1,120 MH/s z0 + 345 MH/s QBQ | 1,150 MH/s z0 + 345 MH/s QBQ | z0 **+2.5%** |
+| Radeon PRO VII | z0 + QBQ | 120.7 MH/s z0 + 31.4 MH/s QBQ | 136.4 MH/s z0 + 33.3 MH/s QBQ | z0 **+13%**, QBQ **+6%** |
+
+**NOID + QBQ (experimental, Linux and HiveOS), per card**
+
+| Card | 0.9.7 | 0.9.8 | Each coin on its own (0.9.8) | Combined |
+|---|---|---|---|---|
+| RX 6900 XT | 6.21 MH/s NOID + 55.1 MH/s QBQ (1.53x) | 11.2 MH/s NOID + 57.6 MH/s QBQ | 14.05 / 57.7 MH/s | **1.80x** |
+| RX 6700 XT | 2.74 MH/s NOID + 42.6 MH/s QBQ (1.47x) | 5.08 MH/s NOID + 42.6 MH/s QBQ | 6.9 / 45.7 MH/s | **1.67x** |
+
+Combined = the share of each coin's own speed that you keep, added together (1.00x = one coin at full speed). On the RX 6900 XT QBQ now runs at its full speed beside NOID.
+
+All figures: our HiveOS rigs, core 1600 MHz, memory 1000 MHz (PRO VII: 1250 / 801), before the 1% dev fee, 24 December 2026. z0 on the RX 6900 XT and the RX 6900 XT pairs: both versions measured on the same rig on the same day.
+
+**More reliable (HiveOS)**
+- If a card drops off the PCI bus, z0 keeps mining on the other cards. In 0.9.7 it could stop on all of them.
+- If a card hangs and a miner gets stuck on it, the next start clears it and mining carries on with the remaining cards. Before, the miner could refuse to start again until the rig was rebooted.
+
+**Good to know**
+- The NOID gains switch on by themselves on RX 6000 cards and the Radeon VII family. Other cards mine NOID as before.
+- NOID + QBQ draws about 156 W per RX 6900 XT (0.9.7: about 153 W). `-eco` was not re-measured. NOID + Tenrai keeps its settings: 4.48 MH/s NOID + 2.86 MH/s Tenrai per RX 6900 XT at share 50.
+- The Radeon VII and Instinct MI50 use the same chip family as the PRO VII and should gain too, but we have not tested them.
+- HTN, Mercatura, NEB, PEPEW, QBQ alone and Tenrai alone: speeds unchanged.
+- NOID and its pairs are Linux and HiveOS only, as before.
+- Every share is still checked on the CPU before it is sent. Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
 
 **0.9.7:** Tenrai about 30% faster on the Radeon PRO VII, small gains for z0, Quantus, PEPEW and Tenrai on RX 6000 cards,
 and two new pairs: NOID + QBQ and NOID + Tenrai (Linux and HiveOS). Our rigs, HiveOS, core 1600 MHz, memory 1000 MHz
