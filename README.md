@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-24 20:20 NZDT (v0.9.8)
+**Last updated:** 2026-12-26 10:58 NZDT (v0.9.9)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.8.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.8-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.8-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.9.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.9-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.8-windows-x64.zip` | Windows 10 / 11 (0.9.9 for Windows will follow; this file is on the [v0.9.8 release](../../releases/tag/v0.9.8)) |
 
 ## Commands
 
@@ -68,7 +68,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.8/fkfc-dual-0.9.8.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.9/fkfc-dual-0.9.9.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -329,8 +329,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.8/fkfc-miner-0.9.8-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.8-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.9/fkfc-miner-0.9.9-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.9-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -373,6 +373,37 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.9:** z0 / Quantus about 5% faster on RX 6800 / 6900 cards, Mercatura about 9% faster and NOID about 14% faster on the
+RX 6900 XT.
+
+**Faster (6 x RX 6900 XT, each coin mined on its own)**
+
+| Mining | 0.9.8 | 0.9.9 | Gain |
+|---|---|---|---|
+| z0 / Quantus | 1,364 MH/s (227.4 per card) | 1,431 MH/s (238.5 per card) | **+4.9%** |
+| Mercatura | 45.9 kH/s | 50.2 kH/s | **+9%** |
+| NOID | 65.9 MH/s | 75.0 MH/s | **+14%** |
+
+**Pairs (6 x RX 6900 XT)**
+
+| Pair | 0.9.8 | 0.9.9 | Gain |
+|---|---|---|---|
+| z0 + QBQ | 1,073 MH/s z0 + 344.6 MH/s QBQ | 1,097 MH/s z0 + 344.6 MH/s QBQ | z0 **+2.2%** |
+| z0 + Tenrai, share 50 | 664 MH/s z0 + 20.0 MH/s Tenrai | 657 MH/s z0 + 20.0 MH/s Tenrai | unchanged |
+
+All figures: our HiveOS rig, core 1600 MHz, memory 1000 MHz, before the 1% dev fee, both versions measured on the same rig on 26 December 2026. The NOID and pair figures are from short runs that include the start-up, so they read lower than a long run; the comparison between the versions holds.
+
+**Changed**
+- z0 + Mercatura and Quantus + Mercatura: z0 / Quantus now comes first by default and Mercatura uses the rest of the card. To put Mercatura first, add `FOCUS=mca` to the HiveOS Extra config, or use `-share` above 50 with the `fkfc` command: on an RX 6900 XT about 13% more Mercatura for about 5% less of the other coin.
+
+**Good to know**
+- The z0 / Quantus gain is for RX 6800 / 6900 class cards. The RX 6700 XT gains about 2% on z0 / Quantus alone.
+- The Mercatura gain is for 16 GB RX 6000 cards mining Mercatura on its own on Linux and HiveOS.
+- NOID is also faster on the RX 6700 XT and the Radeon VII family; those cards were not re-measured on this version.
+- HTN, NEB, PEPEW, QBQ alone and Tenrai alone: speeds unchanged.
+- Windows: the 0.9.9 package will follow. Until then the Windows download is 0.9.8.
+- Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
 
 **0.9.8:** NOID about 30% faster on RX 6000 cards, NOID + QBQ up to 1.80x, and z0 faster on its own and in every pair,
 most of all beside Tenrai.
