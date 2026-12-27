@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-26 10:58 NZDT (v0.9.9)
+**Last updated:** 2026-12-27 16:45 NZDT (v0.9.10)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.9.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.9-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.8-windows-x64.zip` | Windows 10 / 11 (0.9.9 for Windows will follow; this file is on the [v0.9.8 release](../../releases/tag/v0.9.8)) |
+| `fkfc-dual-0.9.10.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.10-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.10-windows-x64.zip` | Windows 10 / 11 |
 
 ## Commands
 
@@ -68,7 +68,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.9/fkfc-dual-0.9.9.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.10/fkfc-dual-0.9.10.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -287,7 +287,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.8-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.10-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -329,8 +329,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.9/fkfc-miner-0.9.9-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.9-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.10/fkfc-miner-0.9.10-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.10-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -374,6 +374,43 @@ one hour.
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
 
+**0.9.10:** z0 / Quantus about 2% faster on RX 6800 / 6900 cards, on its own and beside QBQ, and now within 1% of
+SRBMiner-Multi 4.0.0 at half the dev fee. The Windows package is back.
+
+**Faster (6 x RX 6900 XT)**
+
+| Mining | 0.9.9 | 0.9.10 | Gain |
+|---|---|---|---|
+| z0 / Quantus on its own | 1,436 MH/s (239.3 per card) | 1,461 MH/s (243.6 per card) | **+1.8%** |
+| z0 + QBQ | 1,101 MH/s z0 + 344.6 MH/s QBQ | 1,122 MH/s z0 + 344.6 MH/s QBQ | z0 **+2.0%** |
+| z0 + Tenrai, share 50 | 659 MH/s z0 + 20.0 MH/s Tenrai | 667 MH/s z0 + 20.0 MH/s Tenrai | about the same |
+
+**z0 / Quantus against SRBMiner-Multi 4.0.0 (same rig, same settings, same day)**
+
+| | FKFC Miner 0.9.10 | SRBMiner-Multi 4.0.0 |
+|---|---|---|
+| Speed shown by the miner | 1,461 MH/s | 1,472 MH/s |
+| Speed by shares counted at the pool | 1,458 MH/s (two 5-minute runs: 1,467 and 1,449) | 1,465 MH/s (three 5-minute runs: 1,457, 1,479 and 1,459) |
+| Dev fee | 1% | 2% |
+| Shown speed after the dev fee | 1,447 MH/s | 1,442 MH/s |
+| Power at the cards | 624 W (104 W per card) | 620 W (103 W per card) |
+
+The two miners are within 1% of each other before fees. A 5-minute share count moves by about half a percent from run to run, so by counted shares they are level within that margin.
+
+**Fixed**
+- z0 / Quantus: a found share could be lost when it arrived within a fraction of a second of another one. Rare on normal pools.
+
+**Windows**
+- The Windows package is part of this release again (`fkfc-miner-0.9.10-windows-x64.zip`). It carries everything from 0.9.9 and 0.9.10.
+- RX 6700 XT on Windows, z0 / Quantus on its own: 182.5 MH/s with 0.9.8, 194.5 MH/s with 0.9.10 (**+6.5%**, same card, same day; this covers the 0.9.9 and 0.9.10 gains together).
+
+**Good to know**
+- The z0 / Quantus gain is for RX 6800 / 6900 class cards. The RX 6700 XT gains about 2% on z0 / Quantus alone.
+- HTN, Mercatura, NEB, NOID, PEPEW, QBQ alone and Tenrai alone: speeds unchanged.
+- Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
+
+All figures: our HiveOS rig, 6 x RX 6900 XT, core 1600 MHz, memory 1000 MHz, before the dev fee unless the row says otherwise, everything measured on the same rig on 27 December 2026. The pair figures are from short runs that include the start-up, so they read lower than a long run; the comparison between the versions holds.
+
 **0.9.9:** z0 / Quantus about 5% faster on RX 6800 / 6900 cards, Mercatura about 9% faster and NOID about 14% faster on the
 RX 6900 XT.
 
@@ -402,7 +439,7 @@ All figures: our HiveOS rig, core 1600 MHz, memory 1000 MHz, before the 1% dev f
 - The Mercatura gain is for 16 GB RX 6000 cards mining Mercatura on its own on Linux and HiveOS.
 - NOID is also faster on the RX 6700 XT and the Radeon VII family; those cards were not re-measured on this version.
 - HTN, NEB, PEPEW, QBQ alone and Tenrai alone: speeds unchanged.
-- Windows: the 0.9.9 package will follow. Until then the Windows download is 0.9.8.
+- Windows: 0.9.9 had no Windows package; its gains are in the 0.9.10 Windows package.
 - Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
 
 **0.9.8:** NOID about 30% faster on RX 6000 cards, NOID + QBQ up to 1.80x, and z0 faster on its own and in every pair,
