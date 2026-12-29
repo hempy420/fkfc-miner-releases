@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2026-12-27 16:45 NZDT (v0.9.10)
+**Last updated:** 2026-12-30 08:33 NZDT (v0.9.11)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -13,9 +13,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.10.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.10-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.10-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.11.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.11-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.10-windows-x64.zip` | Windows 10 / 11 (from the [0.9.10 release](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.10)) |
 
 ## Commands
 
@@ -68,7 +68,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.10/fkfc-dual-0.9.10.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.11/fkfc-dual-0.9.11.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -329,8 +329,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.10/fkfc-miner-0.9.10-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.10-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.11/fkfc-miner-0.9.11-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.11-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
@@ -373,6 +373,26 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.11:** Tenrai is about 5% faster on RX 6800 / 6900 cards on its own, and about 7% faster beside z0, with z0 a little faster too.
+
+**Faster on RX 6800 / 6900 cards**
+
+| Rig | Mining | 0.9.10 | 0.9.11 | Gain |
+|---|---|---|---|---|
+| 6 x RX 6900 XT | Tenrai on its own | 21.44 MH/s (3.57 per card) | 22.48 MH/s (3.75 per card) | **+4.9%** |
+| 8 x RX 6800 XT + 2 x RX 6900 XT | z0 + Tenrai, share 50 | 1,111 MH/s z0 + 32.5 MH/s Tenrai | 1,129 MH/s z0 + 34.8 MH/s Tenrai | Tenrai **+7.0%**, z0 **+1.6%** |
+
+Per card in the z0 + Tenrai pair, Tenrai went from 3.23 to 3.44 MH/s on the RX 6800 XT and from 3.34 to 3.63 MH/s on the RX 6900 XT.
+
+**Good to know**
+- The gains apply to Tenrai on its own and to z0 + Tenrai at `-share 50` (the default) or higher. Below 50 the speeds are the same as in 0.9.10.
+- Other cards, including the RX 6700 XT and the Radeon VII family: no speed change expected, and 0.9.11 was not measured on them.
+- z0 / Quantus on its own: unchanged (1,460 MH/s on 6 x RX 6900 XT). HTN, Mercatura, NEB, NOID, PEPEW and QBQ: no changes.
+- Windows: there is no 0.9.11 Windows package yet. The Windows download stays at [0.9.10](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.10).
+- Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
+
+All figures: our HiveOS rigs, core 1600 MHz, memory 1000 MHz, before the dev fee, both versions measured on the same rig on 30 December 2026.
 
 **0.9.10:** z0 / Quantus about 2% faster on RX 6800 / 6900 cards, on its own and beside QBQ, and now within 1% of
 SRBMiner-Multi 4.0.0 at half the dev fee. The Windows package is back.
