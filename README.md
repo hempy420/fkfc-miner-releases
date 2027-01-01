@@ -7,6 +7,9 @@ GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
 run on the same cards at the same time.
 
+Problems and questions: [issues](https://github.com/hempy420/fkfc-miner-releases/issues),
+[discussions](https://github.com/hempy420/fkfc-miner-releases/discussions) or Discord (see [Community](#community)).
+
 ## Download
 
 From the [Releases](../../releases) page:
@@ -765,7 +768,12 @@ the log starts with `devfee:`.
 
 ## Community
 
-Questions, help and news: join the [FKFC Discord](https://discord.gg/ShtDCPuHDX).
+Questions, help and news: join the [FKFC Discord](https://discord.gg/ShtDCPuHDX) or use the
+[Discussions](https://github.com/hempy420/fkfc-miner-releases/discussions) here.
+
+**Found a problem?** Open an [issue](https://github.com/hempy420/fkfc-miner-releases/issues). It helps to include your
+card, the AMD driver version, your system (HiveOS, Linux or Windows) and the whole output of `fkfc` from the start to
+the stop.
 
 ## Licence
 
