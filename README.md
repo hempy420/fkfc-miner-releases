@@ -1,7 +1,7 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2027-01-02 15:10 NZDT (v0.9.14)
+**Last updated:** 2027-01-02 19:49 NZDT (v0.9.15)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
 **PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, **IMN**, and, experimental, **QTC** and **NOID**. Two coins can
@@ -16,9 +16,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.14.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.14-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.13-windows-x64.zip` | Windows 10 / 11 (from the [0.9.13 release](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.13): 0.9.14 changes nothing on Windows) |
+| `fkfc-dual-0.9.15.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.15-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.15-windows-x64.zip` | Windows 10 / 11 |
 
 ## Commands
 
@@ -57,6 +57,7 @@ On Windows you can also edit and double-click the `start-....bat` file for your 
 | NEB + MCA (Linux) | `fkfc -a neb+mca -o NEB_POOL:PORT -u NEB_ADDRESS.WORKER -o2 MCA_POOL:PORT -u2 MCA_ADDRESS.WORKER` |
 | NOID + QBQ (experimental, Linux) | `fkfc -a noid+qbq -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
 | NOID + TRAI (experimental, Linux) | `fkfc -a noid+trai -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER` |
+| NOID + IMN (experimental, Linux) | `fkfc -a noid+imn -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 IMN_ADDRESS.WORKER` (add `-share 70` for more IMN) |
 
 **Options**
 
@@ -74,7 +75,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.14/fkfc-dual-0.9.14.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.15/fkfc-dual-0.9.15.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -97,6 +98,7 @@ Extra config arguments:      see the table
 | QTC + MCA | `COIN=qtc+mca` `MCA_POOL=...` `MCA_USER=...` |
 | NOID + QBQ | `COIN=noid+qbq` `QBQ_POOL=QBQ_POOL:PORT` `QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%` (optional `QBQ_ARGS=-eco`) |
 | NOID + TRAI | `COIN=noid+trai` `TRAI_POOL=TRAI_POOL:PORT` `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%` |
+| NOID + IMN | `COIN=noid+imn` `IMN_POOL=IMN_POOL:PORT` `IMN_USER=IMN_ADDRESS.%WORKER_NAME%` (optional `FOCUS=imn`) |
 
 Put each setting on its own line. More HiveOS notes (overclocks, NEB memory, logs): [HiveOS details](#hiveos-details).
 
@@ -278,8 +280,9 @@ Internet Money prepares the cards first (10 to 40 seconds), then z0 or Quantus s
 Internet Money keeps 97 to 98% of its speed on RX 6000 cards (see [Performance](#performance)).
 
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
-`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options. To mine QBQ or Tenrai
-on the same cards, use `COIN=noid+qbq` or `COIN=noid+trai` with the lines in the table above.
+`COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options. To mine QBQ, Tenrai
+or Internet Money on the same cards, use `COIN=noid+qbq`, `COIN=noid+trai` or `COIN=noid+imn` with the lines in the table
+above. With `COIN=noid+imn`, the extra line `FOCUS=imn` gives Internet Money nearly all of its speed and NOID a smaller part.
 
 **NEB.** Set it up like any other coin: your NEB pool in Pool URL and `NEB_ADDRESS.%WORKER_NAME%` as the wallet
 template. Or leave Pool URL and the wallet empty and put these lines in Extra config arguments:
@@ -320,7 +323,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.13-windows-x64.zip` (from the [0.9.13 release](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.13), the current Windows version) and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.15-windows-x64.zip` from the [Releases](../../releases) page and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -362,8 +365,8 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.14/fkfc-miner-0.9.14-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.14-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.15/fkfc-miner-0.9.15-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.15-linux-x64.tar.gz
 cd fkfc-miner-linux
 ./fkfc -a imn -o IMN_POOL:PORT -u IMN_ADDRESS.WORKER
 ./fkfc -a z0+imn -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 IMN_ADDRESS.WORKER
@@ -388,7 +391,7 @@ for example `--nebmem 1000` at the end of the `nebminer` line.
 ## Performance
 
 Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. HTN and PEPEW: memory clock at its lowest; MCA: memory clock at default.
-This table is from older versions: for the current speeds see 0.9.14, 0.9.13 and 0.9.12 below.
+This table is from older versions: for the current speeds see 0.9.15, 0.9.14, 0.9.13 and 0.9.12 below.
 
 **One coin**
 
@@ -409,6 +412,65 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.15:** Adds a new pair, NOID + Internet Money on the same cards, makes z0 and Quantus about 3% faster beside Internet Money, and fixes Tenrai on PCs that also have an Intel graphics chip or an NVIDIA card.
+
+**New pair: NOID + Internet Money on the same cards (HiveOS and Linux)**
+
+| Card | Internet Money | NOID | Power | Combined |
+|---|---|---|---|---|
+| RX 6900 XT | 33.6 MH/s (87%) | 12.5 MH/s (82%) | 148 W | **168%** |
+| RX 6800 XT | 30.7 MH/s (79%) | 11.4 MH/s (82%) | 137 W | **162%** |
+| RX 6700 XT | 25.4 MH/s (85%) | 5.8 MH/s (78%) | 98 W | **164%** |
+| Radeon PRO VII | 37.4 MH/s (89%) | 5.7 MH/s (84%) | 129 W | **172%** |
+
+With `FOCUS=imn` (HiveOS) or `-share 70` (Linux), Internet Money keeps nearly all of its speed and NOID takes a smaller part:
+
+| Card | Internet Money | NOID | Power | Combined |
+|---|---|---|---|---|
+| RX 6900 XT | 38.5 MH/s (99%) | 8.9 MH/s (58%) | 148 W | **158%** |
+| RX 6800 XT | 38.3 MH/s (99%) | 8.0 MH/s (58%) | 141 W | **157%** |
+| RX 6700 XT | 29.3 MH/s (99%) | 4.1 MH/s (55%) | 101 W | **154%** |
+| Radeon PRO VII | 38.6 MH/s (91%) | 4.2 MH/s (61%) | 130 W | **152%** |
+
+**Internet Money + z0 or Quantus: more z0 / Quantus**
+
+| Card | Internet Money | z0 or Quantus | Power | Combined | 0.9.14 |
+|---|---|---|---|---|---|
+| RX 6900 XT | 38.0 MH/s (98%) | 194 MH/s (80%) | 151 W | **178%** | 38.1 + 184 MH/s |
+| RX 6800 XT | 37.7 MH/s (97%) | 178 MH/s | 142 W | | 37.8 + 170 MH/s |
+| RX 6700 XT | 28.9 MH/s (97%) | 91 MH/s (77%) | 102 W | **175%** | 28.8 + 86 MH/s |
+| Radeon PRO VII | 34.4 MH/s (81%) | 126 MH/s (67%) | 130 W | **148%** | 34.4 + 124 MH/s |
+
+The percentages are each coin's speed as a part of its speed on its own; "Combined" adds the two. This table was measured on z0; Quantus uses the same code. Compared directly on the same pool, z0 / Quantus gains about 3% on the RX 6800 XT and RX 6900 XT and about 1% on the RX 6700 XT; the rest of the difference to the 0.9.14 column comes from the pool used for the measurement.
+
+**Fixes**
+- Tenrai: the miner now uses AMD cards only. On a PC that also has an Intel graphics chip or an NVIDIA card, earlier versions tried to mine on that too, which could stop the miner.
+- Tenrai on Windows: if a graphics driver crashes, the miner now prints what happened and what each card was doing, where before the window just closed.
+- The launcher (`fkfc`) says why a miner ended.
+- BC-250 boards: Internet Money beside z0 or Quantus now starts (in 0.9.14 it did not start there). It is not a gain on these boards yet (Quantus 35.8 MH/s + Internet Money 4.4 MH/s, against 40.2 and 32 MH/s on their own), so mine one coin at a time on a BC-250 for now.
+
+**How to mine NOID + Internet Money**
+
+- Linux: `./fkfc -a noid+imn -o NOID_POOL:PORT -u YOUR_NOID_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 imn:YOUR_ADDRESS.WORKER` (add `-share 70` for more Internet Money)
+- HiveOS: keep your NOID flight sheet and add to Extra config arguments:
+```
+COIN=noid+imn
+IMN_POOL=IMN_POOL:PORT
+IMN_USER=imn:YOUR_ADDRESS.%WORKER_NAME%
+```
+Add the line `FOCUS=imn` for more Internet Money. HiveOS shows two rows. Internet Money prepares every card first (15 to 40 seconds), then NOID starts.
+
+z0 or Quantus + Internet Money is set up as in 0.9.14 (`COIN=z0+imn` or `COIN=qtc+imn`); nothing to change, just update.
+
+**Good to know**
+- Each card needs about 5 GB of free video memory for Internet Money.
+- Internet Money on its own is unchanged: 38.7 MH/s on the RX 6900 XT and RX 6800 XT, 29.7 MH/s on the RX 6700 XT, 42.3 MH/s on the Radeon PRO VII, 29 to 32 MH/s on a BC-250.
+- All other coins and pairs: same speeds as 0.9.14 (Windows: as 0.9.13).
+- Windows: the Windows package has the Tenrai fixes and is otherwise the same as 0.9.13. Internet Money and its pairs are for Linux and HiveOS in this version.
+- Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
+
+All figures are measured on our own cards, before the dev fee, 2 January 2027, under HiveOS. RX 6000: core 1600 MHz, memory 1000 MHz. PRO VII: core 1250 MHz; in the pairs it runs at its power limit.
 
 **0.9.14:** Adds Internet Money (IMN): 38.7 MH/s on the RX 6900 XT and RX 6800 XT at about 100 W. It can also be mined on the same cards at the same time as z0 or Quantus, and keeps 98% of its speed there.
 
