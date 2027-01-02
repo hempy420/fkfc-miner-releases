@@ -1,10 +1,10 @@
 # FKFC Miner
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/ShtDCPuHDX)
 
-**Last updated:** 2027-01-01 00:25 NZDT (v0.9.13)
+**Last updated:** 2027-01-02 15:10 NZDT (v0.9.14)
 
 GPU miner for **AMD** cards (Radeon RX 6000, Radeon VII / PRO VII / MI50, AMD BC-250). Coins: **HTN**, **MCA**,
-**PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, and, experimental, **QTC** and **NOID**. Two coins can
+**PEPEW**, **NEB**, **TRAI**, **z0**, **QBQ**, **IMN**, and, experimental, **QTC** and **NOID**. Two coins can
 run on the same cards at the same time.
 
 Problems and questions: [issues](https://github.com/hempy420/fkfc-miner-releases/issues),
@@ -16,9 +16,9 @@ From the [Releases](../../releases) page:
 
 | file | use it on |
 |---|---|
-| `fkfc-dual-0.9.13.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
-| `fkfc-miner-0.9.13-linux-x64.tar.gz` | Linux |
-| `fkfc-miner-0.9.13-windows-x64.zip` | Windows 10 / 11 |
+| `fkfc-dual-0.9.14.tar.gz` | HiveOS (see [HiveOS](#hiveos)) |
+| `fkfc-miner-0.9.14-linux-x64.tar.gz` | Linux |
+| `fkfc-miner-0.9.13-windows-x64.zip` | Windows 10 / 11 (from the [0.9.13 release](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.13): 0.9.14 changes nothing on Windows) |
 
 ## Commands
 
@@ -37,6 +37,7 @@ On Windows you can also edit and double-click the `start-....bat` file for your 
 | TRAI | `fkfc -a trai -o TRAI_POOL:PORT -u TRAI_ADDRESS.WORKER` |
 | z0 | `fkfc -a z0 -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER` |
 | QBQ | `fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER` |
+| IMN (Linux) | `fkfc -a imn -o IMN_POOL:PORT -u IMN_ADDRESS.WORKER` |
 | QTC (experimental) | `fkfc -a qtc -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER` |
 | NOID (experimental, Linux) | `fkfc -a noid -o stratum+ssl://eu.innovlab.cc:19601 -u NOID_ADDRESS.WORKER` |
 
@@ -44,6 +45,8 @@ On Windows you can also edit and double-click the `start-....bat` file for your 
 
 | pair | command |
 |---|---|
+| z0 + IMN (Linux) | `fkfc -a z0+imn -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 IMN_ADDRESS.WORKER` |
+| QTC + IMN (Linux) | `fkfc -a qtc+imn -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 IMN_ADDRESS.WORKER` |
 | z0 + QBQ | `fkfc -a z0+qbq -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
 | QTC + QBQ | `fkfc -a qtc+qbq -o QTC_POOL:PORT -u QTC_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER` |
 | z0 + TRAI | `fkfc -a z0+trai -o https://pool.z0.network -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER -share 50` |
@@ -71,7 +74,7 @@ miner, Miner: **Custom** -> **Setup Miner Config**:
 
 ```
 Miner name:                  fkfc-dual
-Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.13/fkfc-dual-0.9.13.tar.gz
+Installation URL:            https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.14/fkfc-dual-0.9.14.tar.gz
 Hash algorithm:              any
 Wallet and worker template:  ADDRESS.%WORKER_NAME%          (the first coin's address)
 Pool URL:                    stratum+tcp://POOL:PORT         (the first coin's pool)
@@ -81,9 +84,11 @@ Extra config arguments:      see the table
 
 | coin or pair | Extra config arguments |
 |---|---|
-| HTN, MCA, PEPEW, NEB, TRAI, QBQ | nothing: the wallet picks the coin |
+| HTN, MCA, PEPEW, NEB, TRAI, QBQ, IMN | nothing: the wallet picks the coin |
 | z0 | nothing; Pool URL is `https://pool.z0.network`, wallet is your **long** z0 address |
 | QTC / NOID | `COIN=qtc` / `COIN=noid` |
+| z0 + IMN | `COIN=z0+imn` `IMN_POOL=IMN_POOL:PORT` `IMN_USER=IMN_ADDRESS.%WORKER_NAME%` |
+| QTC + IMN | `COIN=qtc+imn` `IMN_POOL=...` `IMN_USER=...` |
 | z0 + QBQ | `COIN=z0+qbq` `QBQ_POOL=QBQ_POOL:PORT` `QBQ_USER=QBQ_ADDRESS.%WORKER_NAME%` (optional `QBQ_ARGS=-eco`) |
 | QTC + QBQ | `COIN=qtc+qbq` `QBQ_POOL=...` `QBQ_USER=...` |
 | z0 + TRAI | `COIN=z0+trai` `TRAI_POOL=TRAI_POOL:PORT` `TRAI_USER=TRAI_ADDRESS.%WORKER_NAME%` (optional `TRAI_SHARE=40`) |
@@ -183,6 +188,17 @@ Put each setting on its own line. More HiveOS notes (overclocks, NEB memory, log
 * **Pool:** any QUBIQOIN stratum pool, with `QBQ_ADDRESS.WORKER` as the user.
 * Each card needs a little over 2 GB of video memory for the QBQ dataset; it is built in a few seconds at the start.
 
+### IMN (Internet Money)
+
+* **Wallet:** your address starts with `imn:`.
+* **Solo, with your own node:** run the Internet Money node and a stratum bridge next to it, for example
+  [fkfc-imoney-bridge](https://github.com/hempy420/fkfc-imoney-bridge), then use the bridge's address as
+  `IMN_POOL:PORT` with `IMN_ADDRESS.WORKER` as the user.
+* **Pool:** any Internet Money stratum pool, with `IMN_ADDRESS.WORKER` as the user.
+* Each card needs about 5 GB of free video memory for Internet Money. The miner prepares every card at the start
+  (10 to 40 seconds).
+* Linux and HiveOS only for now (not in the Windows download yet).
+
 ### NOID (ParanO(1)d) - experimental
 
 * **Wallet:** your address starts with `o1`.
@@ -247,6 +263,20 @@ QBQ_ARGS=-eco                      (optional: a lighter QBQ share, more z0/Quant
 
 QUBIQOIN sets up the cards first (about 10 seconds), then z0 or Quantus starts. HiveOS shows two rows.
 
+**Internet Money (IMN).** Your Internet Money address in the wallet template (`IMN_ADDRESS.%WORKER_NAME%`, it starts
+with `imn:`) and your pool or bridge in Pool URL (`stratum+tcp://IMN_POOL:PORT`). HiveOS shows **hallmark**.
+
+**Internet Money + z0 or Internet Money + Quantus.** Use the z0 (or Quantus) flight sheet above and add to Extra config arguments:
+
+```
+COIN=z0+imn                        (or COIN=qtc+imn)
+IMN_POOL=IMN_POOL:PORT
+IMN_USER=IMN_ADDRESS.%WORKER_NAME%
+```
+
+Internet Money prepares the cards first (10 to 40 seconds), then z0 or Quantus starts. HiveOS shows two rows.
+Internet Money keeps 97 to 98% of its speed on RX 6000 cards (see [Performance](#performance)).
+
 **NOID (experimental).** Your NOID address (`o1...`) in the wallet template, `eu.innovlab.cc:19601` in Pool URL, and
 `COIN=noid` in Extra config arguments. Optional: `NOID_ARGS=...` for extra `noidminer-amd` options. To mine QBQ or Tenrai
 on the same cards, use `COIN=noid+qbq` or `COIN=noid+trai` with the lines in the table above.
@@ -290,7 +320,7 @@ two-coin modes.
 
 ## Windows details
 
-1. Download `fkfc-miner-0.9.13-windows-x64.zip` and unzip it (for example to `C:\fkfc-miner`).
+1. Download `fkfc-miner-0.9.13-windows-x64.zip` (from the [0.9.13 release](https://github.com/hempy420/fkfc-miner-releases/releases/tag/v0.9.13), the current Windows version) and unzip it (for example to `C:\fkfc-miner`).
 2. Right-click the start file for your coin → **Edit**, set the pool and wallet lines, save, and double-click it:
 
 | coin | start file |
@@ -332,9 +362,11 @@ in Windows Security (Protection history -> Allow on device) or add an exclusion 
 Needs the AMD OpenCL driver (ROCm or AMDGPU-PRO).
 
 ```
-wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.13/fkfc-miner-0.9.13-linux-x64.tar.gz
-tar -xzf fkfc-miner-0.9.13-linux-x64.tar.gz
+wget https://github.com/hempy420/fkfc-miner-releases/releases/download/v0.9.14/fkfc-miner-0.9.14-linux-x64.tar.gz
+tar -xzf fkfc-miner-0.9.14-linux-x64.tar.gz
 cd fkfc-miner-linux
+./fkfc -a imn -o IMN_POOL:PORT -u IMN_ADDRESS.WORKER
+./fkfc -a z0+imn -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 IMN_POOL:PORT -u2 IMN_ADDRESS.WORKER
 ./fkfc -a qbq -o QBQ_POOL:PORT -u QBQ_ADDRESS.WORKER
 ./fkfc -a z0+qbq -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 QBQ_POOL:PORT -u2 QBQ_ADDRESS.WORKER
 ./fkfc -a z0+trai -o Z0_POOL_WEBSITE -u Z0_LONG_ADDRESS.WORKER -o2 TRAI_POOL:PORT -u2 TRAI_ADDRESS.WORKER
@@ -356,7 +388,7 @@ for example `--nebmem 1000` at the end of the `nebminer` line.
 ## Performance
 
 Measured on our own rigs. Undervolted means core 1600 MHz at about 715-775 mV. HTN and PEPEW: memory clock at its lowest; MCA: memory clock at default.
-This table is from older versions: for the current speeds see 0.9.13 and 0.9.12 below.
+This table is from older versions: for the current speeds see 0.9.14, 0.9.13 and 0.9.12 below.
 
 **One coin**
 
@@ -377,6 +409,39 @@ one hour.
 (e) Measured with an earlier version (0.7.5-0.7.8); not yet re-measured on 0.8.x. The other HTN and PEPEW figures are
 from 0.7.9 (the same HTN code as 0.8.0-0.8.1); 0.8.2b mines HTN and PEPEW faster: RX 6700 XT (Windows, stock) 35.8 -> 38.2 MH/s,
 Radeon PRO VII (Linux) 37.4 -> 42.1 MH/s against 0.8.1.
+
+**0.9.14:** Adds Internet Money (IMN): 38.7 MH/s on the RX 6900 XT and RX 6800 XT at about 100 W. It can also be mined on the same cards at the same time as z0 or Quantus, and keeps 98% of its speed there.
+
+**Internet Money on its own (HiveOS and Linux)**
+
+| Card | Internet Money | Power |
+|---|---|---|
+| RX 6900 XT | 38.7 MH/s | 100 W |
+| RX 6800 XT | 38.7 MH/s | 96 W |
+| RX 6700 XT | 29.7 MH/s | 81 W |
+| Radeon PRO VII | 42.3 MH/s | 111 W |
+| BC-250 | 29 MH/s (32 MH/s on a cool board) | 68 W (board) |
+
+**Internet Money + z0 or Quantus on the same cards (HiveOS and Linux)**
+
+| Card | Internet Money | z0 or Quantus | Power | Combined |
+|---|---|---|---|---|
+| RX 6900 XT | 38.1 MH/s (98%) | 184 MH/s (76%) | 149 W | **174%** |
+| RX 6800 XT | 37.8 MH/s (98%) | 170 MH/s | 141 W | |
+| RX 6700 XT | 28.8 MH/s (97%) | 86 MH/s (73%) | 101 W | **170%** |
+| Radeon PRO VII | 34.4 MH/s (81%) | 124 MH/s (66%) | 129 W | **147%** |
+
+The percentages are each coin's speed as a part of its speed on its own; "Combined" adds the two. The z0 / Quantus column was measured on Quantus; z0 uses the same code.
+
+**Good to know**
+- Each card needs about 5 GB of free video memory for Internet Money.
+- It works with Internet Money stratum pools and with a stratum bridge on your own node, for example ours: https://github.com/hempy420/fkfc-imoney-bridge
+- Windows: Internet Money is not in the Windows package yet, and nothing else changed, so there is no Windows package for 0.9.14. Keep using 0.9.13 there.
+- All other coins and pairs: same as 0.9.13. If you do not mine Internet Money, there is no need to update.
+- Internet Money beside z0 or Quantus on BC-250 boards: not tested.
+- Dev fee: 1% on every coin, as before (Mercatura on BC-250 boards: 2.5%).
+
+All figures are measured on our own cards, before the dev fee, 2 January 2027, under HiveOS. RX 6000: core 1600 MHz, memory 1000 MHz. PRO VII: core 1250 MHz; beside z0 or Quantus it runs at its power limit.
 
 **0.9.13:** Pairs with Mercatura earn more on RX 6000 cards (NOID + Mercatura 15%, z0 + Mercatura 8% on the RX 6900 XT), z0 beside Tenrai is 6 to 8% faster, and Mercatura is 2.7 times as fast on the Radeon PRO VII.
 
